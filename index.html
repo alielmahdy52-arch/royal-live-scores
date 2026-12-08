@@ -1,0 +1,140 @@
+
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#101a32">
+<title>ROYAL LIVE SCORES</title>
+<style>
+:root{--bg:#0b1222;--panel:#151f35;--gold:#d9b45b;--muted:#aab4c8;--line:#293650}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:#fff;font-family:Arial,Tahoma,sans-serif}
+header{background:linear-gradient(130deg,#101a32,#202d49);padding:22px 16px;border-bottom:1px solid var(--gold)}
+.brand{color:var(--gold);font-size:24px;font-weight:900;letter-spacing:1px}
+.sub{color:#dce2ee;margin-top:7px;font-size:13px}
+.wrap{max-width:900px;margin:auto;padding:15px}
+nav{display:flex;gap:8px;overflow:auto;margin:12px 0 16px}
+button,select,input{font:inherit}
+nav button,.action{border:1px solid var(--line);background:var(--panel);color:white;padding:11px 16px;border-radius:10px;white-space:nowrap}
+nav button.active,.action.primary{background:var(--gold);color:#111827;border-color:var(--gold);font-weight:bold}
+.tools{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px}
+.tools input,.tools select{background:var(--panel);color:white;border:1px solid var(--line);padding:11px;border-radius:9px;min-width:130px}
+.status{color:var(--muted);font-size:13px;margin:12px 2px}
+.match{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:14px;margin:10px 0}
+.league{color:var(--gold);font-size:13px;margin-bottom:12px}
+.teams{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:8px;text-align:center}
+.team{font-weight:bold;line-height:1.5}
+.team img{width:34px;height:34px;object-fit:contain;display:block;margin:0 auto 6px}
+.score{font-size:22px;font-weight:bold;color:var(--gold);direction:ltr}
+.time{font-size:12px;color:var(--muted);margin-top:5px}
+.meta{display:flex;justify-content:space-between;gap:8px;color:var(--muted);font-size:12px;margin-top:13px;flex-wrap:wrap}
+.details{display:none;border-top:1px solid var(--line);margin-top:13px;padding-top:12px;font-size:13px;color:#dce2ee;line-height:1.9}
+.details.open{display:block}
+.details button{margin-top:7px}
+.empty,.error{background:var(--panel);border-radius:12px;padding:22px;text-align:center;color:var(--muted);margin-top:14px}
+footer{text-align:center;color:#77839b;padding:25px;font-size:12px}
+</style>
+</head>
+<body>
+<header>
+ <div class="brand">👑 ROYAL LIVE SCORES</div>
+ <div class="sub">كل أخبار ونتائج كرة القدم في مكان واحد</div>
+</header>
+<main class="wrap">
+ <nav>
+  <button class="active" data-mode="live">مباشر</button>
+  <button data-mode="today">مباريات اليوم</button>
+  <button data-mode="tomorrow">غداً</button>
+  <button data-mode="yesterday">أمس</button>
+ </nav>
+ <div class="tools">
+  <input id="search" placeholder="ابحث عن فريق أو بطولة">
+  <input id="date" type="date">
+  <button class="action primary" id="refresh">تحديث</button>
+ </div>
+ <div class="status" id="status">جاري تحميل المباريات...</div>
+ <section id="matches"></section>
+</main>
+<footer>ROYAL LIVE SCORES · البيانات حسب التغطية المتاحة من مزود الخدمة</footer>
+<script>
+const API="";
+let mode="live", allMatches=[];
+const $=id=>document.getElementById(id);
+const localDate=(offset=0)=>{
+ const d=new Date();d.setDate(d.getDate()+offset);
+ return [d.getFullYear(),String(d.getMonth()+1).padStart(2,"0"),String(d.getDate()).padStart(2,"0")].join("-");
+};
+$("date").value=localDate();
+function cached(key){try{const x=JSON.parse(localStorage.getItem(key)||"null");if(x&&Date.now()-x.time<300000)return x.data}catch(e){}return null}
+function saveCache(key,data){try{localStorage.setItem(key,JSON.stringify({time:Date.now(),data}))}catch(e){}}
+async function request(path){
+ const key="royal:"+path,old=cached(key);if(old)return old;
+ const r=await fetch(API+"/api/"+path);
+ const data=await r.json();
+ if(!r.ok||data.error)throw Error(data.error||"تعذر جلب البيانات");
+ saveCache(key,data);return data;
+}
+function esc(s){return String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
+function matchTime(f){
+ if(f.fixture.status.short==="NS")return new Date(f.fixture.date).toLocaleTimeString("ar-EG",{hour:"2-digit",minute:"2-digit"});
+ return f.fixture.status.elapsed!=null?f.fixture.status.elapsed+"'":(f.fixture.status.long||"");
+}
+function render(){
+ const q=$("search").value.trim().toLowerCase();
+ const list=allMatches.filter(m=>(m.teams.home.name+" "+m.teams.away.name+" "+(m.league.name||"")).toLowerCase().includes(q));
+ if(!list.length){$("matches").innerHTML='<div class="empty">لا توجد مباريات مطابقة في البيانات المتاحة.</div>';return}
+ $("matches").innerHTML=list.map((m,i)=>{
+ const f=m.fixture.status.short,done=["FT","AET","PEN"].includes(f),live=["1H","2H","HT","ET","P","LIVE","BT"].includes(f);
+ const score=done||live?`${m.goals.home??0} - ${m.goals.away??0}`:"VS";
+ const state=live?"مباشرة":done?"انتهت":m.fixture.status.long==="Postponed"?"مؤجلة":matchTime(m);
+ return `<article class="match">
+ <div class="league">${esc(m.league.country)} · ${esc(m.league.name)} ${m.league.round?"· "+esc(m.league.round):""}</div>
+ <div class="teams">
+  <div class="team">${m.teams.home.logo?`<img src="${esc(m.teams.home.logo)}" alt="">`:""}${esc(m.teams.home.name)}</div>
+  <div><div class="score">${score}</div><div class="time">${esc(state)}</div></div>
+  <div class="team">${m.teams.away.logo?`<img src="${esc(m.teams.away.logo)}" alt="">`:""}${esc(m.teams.away.name)}</div>
+ </div>
+ <div class="meta"><span>${esc(m.fixture.venue?.name||"")}</span><span>${esc(m.league.name)}</span></div>
+ <button class="action" onclick="toggleDetails(${i})">تفاصيل المباراة</button>
+ <div class="details" id="details-${i}">رقم المباراة: ${m.fixture.id}<br>الحالة: ${esc(m.fixture.status.long)}<br><span id="prediction-${i}"></span>
+ <button class="action primary" onclick="getPrediction(${m.fixture.id},${i})">احتمالات المباراة</button>
+ </div></article>`;
+ }).join("");
+}
+window.toggleDetails=i=>$("details-"+i).classList.toggle("open");
+window.getPrediction=async(id,i)=>{
+ const out=$("prediction-"+i);out.textContent="جاري تحميل الاحتمالات...";
+ try{
+  const d=await request("predictions?fixture="+id),p=d.response?.[0]?.predictions;
+  if(!p){out.textContent="لا تتوفر توقعات لهذه المباراة.";return}
+  out.innerHTML="احتمالات مزود البيانات: فوز صاحب الأرض "+esc(p.percent?.home||"غير متاح")+" · تعادل "+esc(p.percent?.draw||"غير متاح")+" · فوز الضيف "+esc(p.percent?.away||"غير متاح")+"<br>هذه احتمالات تقديرية وليست نتيجة مؤكدة.";
+ }catch(e){out.textContent="التوقعات غير متاحة حالياً: "+e.message}
+};
+async function load(){
+ $("status").textContent="جاري تحميل المباريات...";
+ $("matches").innerHTML="";
+ try{
+  let path;
+  if(mode==="live")path="fixtures?live=all";
+  else{
+   const date=mode==="custom"?$("date").value:localDate(mode==="tomorrow"?1:mode==="yesterday"?-1:0);
+   path="fixtures?date="+encodeURIComponent(date);
+  }
+  const data=await request(path);allMatches=data.response||[];
+  allMatches.sort((a,b)=>new Date(a.fixture.date)-new Date(b.fixture.date));
+  $("status").textContent=`تم تحميل ${allMatches.length} مباراة · قد تتأخر البيانات حسب المصدر`;
+  render();
+ }catch(e){$("status").textContent="تعذر تحميل المباريات";$("matches").innerHTML='<div class="error">'+esc(e.message)+'<br>تأكد من إعداد خدمة البيانات ثم حاول مرة أخرى.</div>'}
+}
+document.querySelectorAll("nav button").forEach(b=>b.addEventListener("click",()=>{
+ document.querySelectorAll("nav button").forEach(x=>x.classList.remove("active"));
+ b.classList.add("active");mode=b.dataset.mode;load();
+}));
+$("refresh").addEventListener("click",()=>{mode="custom";document.querySelectorAll("nav button").forEach(x=>x.classList.remove("active"));load()});
+$("date").addEventListener("change",()=>{mode="custom";load()});
+$("search").addEventListener("input",render);
+load();
+</script>
+</body>
+</html>
