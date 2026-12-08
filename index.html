@@ -3,240 +3,374 @@
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#101010">
-<title>ROYAL CASINO | كازينو رويال</title>
+<title>ROYAL CASINO</title>
 <style>
 *{box-sizing:border-box}
 body{margin:0;background:#101010;color:#fff;font-family:Tahoma,Arial,sans-serif}
 header{background:#191919;border-bottom:2px solid #c9a23f;padding:18px;text-align:center}
-.logo{font-size:27px;font-weight:bold;color:#e8c45b;letter-spacing:2px}
-header p{color:#ddd;margin:8px 0 0}
-.wallet{margin:15px auto;background:#242018;border:1px solid #c9a23f;border-radius:12px;padding:12px;text-align:center;max-width:280px}
-.wallet strong{color:#f2cc58;font-size:23px}
-nav{display:flex;justify-content:center;gap:8px;flex-wrap:wrap;padding:12px;background:#171717;position:sticky;top:0;z-index:5}
-button{cursor:pointer;border:0;border-radius:9px;padding:12px 17px;font-weight:bold;font-size:15px}
-nav button{background:#292929;color:#fff}
-nav button.active,.gold{background:linear-gradient(135deg,#f1d477,#b78625);color:#17120a}
-main{max-width:850px;margin:auto;padding:18px}
-h2{color:#e9c65c;text-align:center}
-.welcome{text-align:center;padding:20px 8px}
+.logo{font-size:28px;font-weight:bold;color:#edcb69;letter-spacing:2px}
+header p{color:#ccc}
+.wallet{display:inline-block;background:#292319;border:1px solid #c9a23f;border-radius:12px;padding:12px 25px;margin-top:8px}
+.wallet strong{display:block;color:#f5d36d;font-size:25px;margin-top:5px}
+nav{position:sticky;top:0;z-index:5;background:#191919;padding:10px;display:flex;gap:8px;justify-content:center;flex-wrap:wrap}
+button{border:0;border-radius:9px;padding:12px 16px;font-weight:bold;font-size:14px;cursor:pointer}
+nav button,.secondary{background:#333;color:white}
+.gold{background:linear-gradient(135deg,#f4d878,#b88727);color:#17120a}
+main{max-width:1000px;margin:auto;padding:16px}
+h2{color:#edca64;text-align:center}
+.welcome{text-align:center;padding:22px 8px}
 .welcome h1{color:#edca64}
-.games{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:14px}
-.game-card{background:#202020;border:1px solid #695322;border-radius:14px;padding:22px;text-align:center}
-.game-card .emoji{font-size:48px}
-.game-card h3{color:#f0ce68}
+.filters{display:flex;gap:7px;flex-wrap:wrap;justify-content:center;margin:15px 0}
+.filters button{background:#292929;color:#fff}
+.filters button.active{background:#c49a3c;color:#111}
+.games{display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:12px}
+.game-card{background:#202020;border:1px solid #65501f;border-radius:13px;padding:16px 10px;text-align:center;min-height:165px;display:flex;flex-direction:column;align-items:center;justify-content:space-between}
+.emoji{font-size:39px}
+.game-card h3{font-size:15px;color:#f1d477;margin:8px 0}
 .game-card button{width:100%;margin-top:10px}
-.panel{background:#202020;border:1px solid #57451e;border-radius:14px;padding:20px;text-align:center;margin-top:15px}
+.panel{background:#202020;border:1px solid #695322;border-radius:14px;padding:18px;text-align:center;margin:14px auto;max-width:700px}
 .hidden{display:none!important}
-.machine{display:flex;justify-content:center;gap:12px;margin:25px auto}
-.reel{background:#f5e8bd;color:#16120a;border:4px solid #b78d35;border-radius:12px;width:85px;height:85px;display:grid;place-items:center;font-size:42px}
-.bigbtn{margin:8px;background:linear-gradient(135deg,#f3d878,#b78524);color:#17120a;min-width:150px}
-.result{min-height:35px;color:#f0d47a;font-size:18px;margin:15px}
-.wheel{width:210px;height:210px;margin:20px auto;border-radius:50%;border:8px solid #d5ad4b;background:conic-gradient(#9d2525 0 45deg,#e5c45c 45deg 90deg,#235d45 90deg 135deg,#272c76 135deg 180deg,#9d2525 180deg 225deg,#e5c45c 225deg 270deg,#235d45 270deg 315deg,#272c76 315deg);display:grid;place-items:center;font-size:28px}
-.cards{font-size:25px;letter-spacing:4px;margin:20px}
-footer{text-align:center;color:#888;padding:25px;border-top:1px solid #333;margin-top:35px}
-.small{font-size:12px;color:#aaa}
+.big{font-size:42px;color:#f2d16c;margin:20px 0}
+.result{min-height:38px;color:#f1d477;font-size:17px;margin:15px 0;line-height:1.8}
+.machine{display:flex;justify-content:center;gap:10px;margin:22px}
+.reel{width:75px;height:75px;background:#f4e8c4;color:#111;border:4px solid #b58b34;border-radius:12px;display:grid;place-items:center;font-size:38px}
+.wheel{width:190px;height:190px;border-radius:50%;margin:20px auto;border:8px solid #d5ad4b;background:conic-gradient(#9d2525 0 45deg,#e5c45c 45deg 90deg,#235d45 90deg 135deg,#272c76 135deg 180deg,#9d2525 180deg 225deg,#e5c45c 225deg 270deg,#235d45 270deg 315deg,#272c76 315deg);display:grid;place-items:center;font-size:28px}
+.field{background:linear-gradient(#277b42,#15572e);border:4px solid #eee;border-radius:12px;padding:18px;margin:15px auto;max-width:520px;min-height:190px}
+.score{font-size:32px;font-weight:bold;margin:12px}
+.commentary{background:#111;border-radius:8px;padding:12px;min-height:70px;line-height:1.8}
+input{background:#111;border:1px solid #b58b34;border-radius:8px;color:white;padding:12px;width:110px;text-align:center;font-size:18px}
+.small{color:#aaa;font-size:12px;line-height:1.8}
+footer{text-align:center;color:#888;padding:25px;border-top:1px solid #333;margin-top:30px}
 </style>
 </head>
 <body>
 <header>
  <div class="logo">👑 ROYAL CASINO</div>
  <p>مرحباً بك في كازينو رويال</p>
- <div class="wallet">رصيدك التجريبي<br><strong id="balance">1000</strong> نقطة</div>
- <div class="small">نموذج ترفيهي تجريبي بالنقاط الافتراضية فقط</div>
+ <div class="wallet">رصيدك التجريبي <strong id="balance">1000</strong> نقطة</div>
+ <div class="small">نسخة ترفيهية تجريبية بنقاط افتراضية فقط</div>
 </header>
-
 <nav>
- <button class="active" data-page="home">الرئيسية</button>
- <button data-page="games">الألعاب</button>
+ <button data-page="home">الرئيسية</button>
+ <button data-page="games">كل الألعاب</button>
  <button data-page="wallet">المحفظة</button>
- <button data-page="account">حسابي</button>
 </nav>
-
 <main>
 <section id="home">
  <div class="welcome">
-  <h1>أهلاً بك في ROYAL CASINO</h1>
-  <p>استمتع بتجربة الألعاب الترفيهية بالنقاط الافتراضية.</p>
-  <button class="bigbtn" data-page="games">اكتشف الألعاب</button>
+  <h1>أهلاً بك في ROYAL CASINO 👑</h1>
+  <p>27 لعبة ترفيهية في مكان واحد</p>
+  <button class="gold" data-page="games">استكشف الألعاب</button>
  </div>
- <h2>ألعابنا</h2>
- <div class="games">
-  <div class="game-card"><div class="emoji">🎰</div><h3>سلوت</h3><button class="gold" data-game="slots">العب الآن</button></div>
-  <div class="game-card"><div class="emoji">🎡</div><h3>عجلة الحظ</h3><button class="gold" data-game="wheel">العب الآن</button></div>
-  <div class="game-card"><div class="emoji">🃏</div><h3>بلاك جاك</h3><button class="gold" data-game="blackjack">العب الآن</button></div>
- </div>
+ <h2>ألعاب مميزة</h2>
+ <div class="games" id="featured"></div>
 </section>
 
 <section id="games" class="hidden">
- <h2>🎮 اختر لعبتك</h2>
- <div class="games">
-  <div class="game-card"><div class="emoji">🎰</div><h3>سلوت</h3><button class="gold" data-game="slots">دخول اللعبة</button></div>
-  <div class="game-card"><div class="emoji">🎡</div><h3>عجلة الحظ</h3><button class="gold" data-game="wheel">دخول اللعبة</button></div>
-  <div class="game-card"><div class="emoji">🃏</div><h3>بلاك جاك</h3><button class="gold" data-game="blackjack">دخول اللعبة</button></div>
+ <h2>🎮 جميع الألعاب</h2>
+ <div class="filters" id="filters">
+  <button class="active" data-filter="all">الكل</button>
+  <button data-filter="casino">ألعاب الحظ</button>
+  <button data-filter="challenge">التحديات</button>
+  <button data-filter="football">الكرة الإلكترونية</button>
  </div>
-</section>
-
-<section id="slots" class="hidden panel">
- <h2>🎰 لعبة السلوت</h2>
- <p>تكلفة الجولة 10 نقاط افتراضية</p>
- <div class="machine"><div class="reel" id="r1">🍒</div><div class="reel" id="r2">🍋</div><div class="reel" id="r3">⭐</div></div>
- <button class="bigbtn" id="spinSlots">لف البكرات</button>
- <div class="result" id="slotResult"></div>
- <button data-page="games">رجوع للألعاب</button>
-</section>
-
-<section id="wheel" class="hidden panel">
- <h2>🎡 عجلة الحظ</h2>
- <p>تكلفة الدوران 10 نقاط افتراضية</p>
- <div class="wheel" id="wheelGraphic">👑</div>
- <button class="bigbtn" id="spinWheel">لف العجلة</button>
- <div class="result" id="wheelResult"></div>
- <button data-page="games">رجوع للألعاب</button>
-</section>
-
-<section id="blackjack" class="hidden panel">
- <h2>🃏 بلاك جاك</h2>
- <p>تكلفة الجولة 10 نقاط افتراضية</p>
- <div>أوراقك</div>
- <div class="cards" id="playerCards">—</div>
- <div>أوراق الموزع</div>
- <div class="cards" id="dealerCards">—</div>
- <button class="bigbtn" id="startBJ">جولة جديدة</button>
- <button class="bigbtn" id="hitBJ">اسحب ورقة</button>
- <button class="bigbtn" id="standBJ">قف واحسب النتيجة</button>
- <div class="result" id="bjResult"></div>
- <button data-page="games">رجوع للألعاب</button>
+ <div class="games" id="gameList"></div>
 </section>
 
 <section id="wallet" class="hidden panel">
  <h2>👛 المحفظة التجريبية</h2>
- <p>رصيد النقاط الحالي</p>
- <div class="result"><strong id="walletBalance">1000</strong> نقطة</div>
- <p class="small">هذه نقاط افتراضية للعرض والتجربة فقط، ولا تمثل أموالاً حقيقية.</p>
- <button class="gold" id="resetBalance">إعادة الرصيد التجريبي إلى 1000</button>
+ <div class="big"><span id="walletBalance">1000</span> نقطة</div>
+ <p class="small">رصيد افتراضي للعب التجريبي، وليس مالاً حقيقياً.</p>
+ <button class="gold" id="resetBalance">إعادة الرصيد إلى 1000</button>
 </section>
 
-<section id="account" class="hidden panel">
- <h2>👤 حسابي</h2>
- <p>زائر كازينو رويال</p>
- <p>نوع الحساب: تجريبي</p>
- <p>رصيد النقاط: <strong id="accountBalance">1000</strong></p>
- <p class="small">لا يوجد تسجيل أو تحويل أموال حقيقية في هذا النموذج.</p>
+<section id="play" class="hidden panel">
+ <h2 id="gameTitle">اللعبة</h2>
+ <p id="gameDescription"></p>
+ <div id="gameArea"></div>
+ <div class="result" id="gameResult"></div>
+ <button class="secondary" data-page="games">العودة إلى الألعاب</button>
 </section>
 </main>
-
-<footer>ROYAL CASINO 👑<br><span class="small">نسخة عرض تجريبية</span></footer>
+<footer>ROYAL CASINO 👑<br><span class="small">جميع الألعاب تجريبية بنقاط افتراضية</span></footer>
 
 <script>
 (function(){
 "use strict";
-let balance=1000;
-let player=[],dealer=[],bjActive=false;
-
+const games=[
+["slots","🎰","سلوت","casino"],["crash","✈️","الطيارة Crash","casino"],
+["wheel","🎡","عجلة الحظ","casino"],["blackjack","🃏","بلاك جاك","casino"],
+["roulette","🎯","الروليت","casino"],["dice","🎲","النرد","casino"],
+["coin","🪙","رمي العملة","casino"],["higher","🔼","أعلى أو أقل","challenge"],
+["poker","♠️","البوكر","casino"],["twentyone","21","لعبة 21","casino"],
+["fruit","🍉","سلوت الفواكه","casino"],["gems","💎","البحث عن الجواهر","challenge"],
+["mines","💣","تجنب الألغام","challenge"],["mystery","🎁","الصندوق الغامض","challenge"],
+["guess","🔢","تخمين الرقم","challenge"],["target","🎯","إصابة الهدف","challenge"],
+["match","🧩","مطابقة الرموز","challenge"],["prize","🏆","عجلة الجوائز","casino"],
+["horses","🐎","سباق الخيول","challenge"],["rocket","🚀","الصاروخ","casino"],
+["ladder","🪜","السلم","challenge"],["magic","🔮","الكرة السحرية","challenge"],
+["twodice","🎲","رمي حجرين","challenge"],["lucky","🍀","الرقم المحظوظ","challenge"],
+["football3","⚽","كرة إلكترونية 3 ضد 3","football"],
+["football5","⚽","كرة إلكترونية 5 ضد 5","football"],
+["penalties","🥅","ضربات الجزاء","football"]
+];
+let balance=1000,crashTimer=null,matchTimer=null,crashValue=1,crashRunning=false;
 const $=id=>document.getElementById(id);
+const rand=n=>Math.floor(Math.random()*n);
+const money=n=>{balance+=n;updateBalance()};
 function updateBalance(){
  $("balance").textContent=balance;
  $("walletBalance").textContent=balance;
- $("accountBalance").textContent=balance;
 }
-function showPage(page){
- document.querySelectorAll("main section").forEach(s=>s.classList.add("hidden"));
- const target=$(page);
- if(target) target.classList.remove("hidden");
- document.querySelectorAll("nav button").forEach(b=>b.classList.toggle("active",b.dataset.page===page));
+function spend(n){
+ if(balance<n){$("gameResult").textContent="رصيد النقاط غير كافٍ. يمكنك إعادة ضبط الرصيد من المحفظة.";return false}
+ balance-=n;updateBalance();return true;
+}
+function showPage(id){
+ stopTimers();
+ ["home","games","wallet","play"].forEach(x=>$(x).classList.toggle("hidden",x!==id));
  window.scrollTo({top:0,behavior:"smooth"});
 }
-function openGame(game){showPage(game);}
-function spend(amount){
- if(balance<amount){alert("رصيدك التجريبي لا يكفي. أعد ضبط الرصيد من المحفظة.");return false;}
- balance-=amount;updateBalance();return true;
+function stopTimers(){
+ if(crashTimer){clearInterval(crashTimer);crashTimer=null}
+ if(matchTimer){clearInterval(matchTimer);matchTimer=null}
+ crashRunning=false;
 }
-function reward(amount){balance+=amount;updateBalance();}
-
-document.addEventListener("click",function(e){
- const pageButton=e.target.closest("[data-page]");
- if(pageButton){e.preventDefault();showPage(pageButton.dataset.page);return;}
- const gameButton=e.target.closest("[data-game]");
- if(gameButton){e.preventDefault();openGame(gameButton.dataset.game);return;}
-});
-
-const symbols=["🍒","🍋","🍇","⭐","💎","7️⃣"];
-$("spinSlots").addEventListener("click",function(){
- if(!spend(10))return;
- const a=symbols[Math.floor(Math.random()*symbols.length)];
- const b=symbols[Math.floor(Math.random()*symbols.length)];
- const c=symbols[Math.floor(Math.random()*symbols.length)];
- $("r1").textContent=a;$("r2").textContent=b;$("r3").textContent=c;
- if(a===b&&b===c){reward(100);$("slotResult").textContent="مبروك! ربحت 100 نقطة 🎉";}
- else if(a===b||b===c||a===c){reward(20);$("slotResult").textContent="مبروك! ربحت 20 نقطة";}
- else $("slotResult").textContent="حظ أوفر في المرة القادمة";
-});
-
-$("spinWheel").addEventListener("click",function(){
- if(!spend(10))return;
- const prizes=[0,5,10,20,30,50,100];
- const prize=prizes[Math.floor(Math.random()*prizes.length)];
- $("wheelGraphic").style.transform="rotate("+ (720+Math.random()*720)+"deg)";
- $("wheelGraphic").style.transition="transform 1.5s ease";
- reward(prize);
- $("wheelResult").textContent=prize?"مبروك! حصلت على "+prize+" نقطة 🎉":"لم يحالفك الحظ هذه المرة";
-});
-
-function drawCards(){
- $("playerCards").textContent=player.join("  ");
- $("dealerCards").textContent=dealer.join("  ");
+function card(g){
+ return `<div class="game-card"><div class="emoji">${g[1]}</div><h3>${g[2]}</h3><button class="gold" data-game="${g[0]}">العب الآن</button></div>`;
 }
-function card(){
- const cards=["A","2","3","4","5","6","7","8","9","10","J","Q","K"];
- return cards[Math.floor(Math.random()*cards.length)];
+function renderGames(){
+ $("gameList").innerHTML=games.map(card).join("");
+ $("featured").innerHTML=games.filter(g=>["crash","football3","football5","penalties","slots","wheel"].includes(g[0])).map(card).join("");
 }
-function score(hand){
- let total=0,aces=0;
- hand.forEach(c=>{
-  if(c==="A"){total+=11;aces++;}
-  else if(["J","Q","K"].includes(c))total+=10;
-  else total+=Number(c);
+function openGame(id){
+ const g=games.find(x=>x[0]===id);if(!g)return;
+ stopTimers();showPage("play");
+ $("gameTitle").textContent=g[1]+" "+g[2];
+ $("gameResult").textContent="";
+ $("gameDescription").textContent="تكلفة الجولة 10 نقاط افتراضية. لا توجد أموال حقيقية.";
+ const area=$("gameArea");
+ area.innerHTML="";
+ if(id==="slots"||id==="fruit")slots(area,id);
+ else if(id==="wheel"||id==="prize")wheel(area,id);
+ else if(id==="crash"||id==="rocket")crash(area);
+ else if(id==="football3"||id==="football5")football(area,id);
+ else if(id==="penalties")penalties(area);
+ else if(id==="blackjack"||id==="twentyone")blackjack(area);
+ else if(id==="guess")guess(area);
+ else if(id==="mines")mines(area);
+ else if(id==="higher")higher(area);
+ else generic(area,id);
+}
+function button(area,label,fn){
+ const b=document.createElement("button");b.className="gold";b.textContent=label;b.style.margin="6px";b.addEventListener("click",fn);area.appendChild(b);return b;
+}
+function slots(area,id){
+ const icons=id==="fruit"?["🍒","🍋","🍉","🍇","🍊","⭐"]:["🍒","🍋","🍇","⭐","💎","7️⃣"];
+ area.innerHTML='<div class="machine"><div class="reel" id="s1">🍒</div><div class="reel" id="s2">🍋</div><div class="reel" id="s3">⭐</div></div>';
+ button(area,"لف البكرات - 10 نقاط",()=>{
+  if(!spend(10))return;
+  const a=icons[rand(icons.length)],b=icons[rand(icons.length)],c=icons[rand(icons.length)];
+  $("s1").textContent=a;$("s2").textContent=b;$("s3").textContent=c;
+  if(a===b&&b===c){money(100);$("gameResult").textContent="ثلاثة رموز متطابقة! ربحت 100 نقطة 🎉"}
+  else if(a===b||b===c||a===c){money(20);$("gameResult").textContent="رمزان متطابقان! ربحت 20 نقطة"}
+  else $("gameResult").textContent="حظ أوفر في الجولة القادمة";
  });
- while(total>21&&aces>0){total-=10;aces--;}
- return total;
 }
-function finishBJ(){
- if(!bjActive)return;
- while(score(dealer)<17)dealer.push(card());
- drawCards();
- const p=score(player),d=score(dealer);
- if(p>21){$("bjResult").textContent="تجاوزت 21. انتهت الجولة.";}
- else if(d>21||p>d){reward(20);$("bjResult").textContent="فزت! حصلت على 20 نقطة إضافية 🎉";}
- else if(p===d){reward(10);$("bjResult").textContent="تعادل! تم رد 10 نقاط.";}
- else $("bjResult").textContent="الموزع فاز هذه الجولة.";
- bjActive=false;
+function wheel(area,id){
+ area.innerHTML='<div class="wheel" id="wheel">👑</div>';
+ button(area,"لف العجلة - 10 نقاط",()=>{
+  if(!spend(10))return;
+  const prizes=id==="prize"?[0,10,20,30,50,100,200]:[0,5,10,20,30,50,100];
+  const p=prizes[rand(prizes.length)];
+  $("wheel").style.transform="rotate("+(720+rand(720))+"deg)";
+  $("wheel").style.transition="transform 1.5s ease";
+  money(p);$("gameResult").textContent=p?"مبروك! حصلت على "+p+" نقطة 🎉":"لم تفز هذه المرة";
+ });
 }
-$("startBJ").addEventListener("click",function(){
- if(bjActive){$("bjResult").textContent="أنهِ الجولة الحالية أولاً.";return;}
- if(!spend(10))return;
- player=[card(),card()];dealer=[card(),card()];bjActive=true;
- $("bjResult").textContent="دورك الآن. اسحب ورقة أو قف.";
- drawCards();
- if(score(player)===21)finishBJ();
+function crash(area){
+ area.innerHTML='<div class="big" id="multiplier">1.00x</div><div class="commentary" id="crashStatus">ابدأ الجولة وشاهد الطيارة وهي ترتفع!</div>';
+ button(area,"إقلاع الطيارة - 10 نقاط",()=>{
+  if(crashRunning)return;
+  if(!spend(10))return;
+  crashRunning=true;crashValue=1;
+  $("crashStatus").textContent="الطيارة أقلعت! اضغط تحصيل النقاط قبل توقفها.";
+  $("multiplier").textContent="1.00x";
+  const limit=1.15+Math.random()*5.5;
+  crashTimer=setInterval(()=>{
+   crashValue+=0.04+crashValue*0.012;
+   $("multiplier").textContent=crashValue.toFixed(2)+"x";
+   if(crashValue>=limit){
+    stopTimers();$("crashStatus").textContent="💥 الطيارة توقفت! انتهت الجولة.";
+    $("gameResult").textContent="لم يتم تحصيل نقاط في هذه الجولة.";
+   }
+  },100);
+ });
+ button(area,"تحصيل النقاط",()=>{
+  if(!crashRunning)return;
+  const prize=Math.floor(10*crashValue);
+  stopTimers();money(prize);
+  $("crashStatus").textContent="تم التحصيل عند "+crashValue.toFixed(2)+"x";
+  $("gameResult").textContent="حصلت على "+prize+" نقطة افتراضية.";
+ });
+}
+function football(area,id){
+ const count=id==="football3"?3:5;
+ area.innerHTML=`<div class="field"><div>${count} ضد ${count}</div><div class="score"><span id="homeScore">0</span> - <span id="awayScore">0</span></div><div id="matchClock">00:00</div><div class="commentary" id="matchTalk">استعد للمباراة التلقائية!</div></div>`;
+ button(area,"ابدأ المباراة التلقائية",()=>{
+  if(matchTimer)return;
+  if(!spend(10))return;
+  let tick=0,h=0,a=0;
+  $("matchTalk").textContent="صافرة البداية! الفريقان في الملعب.";
+  matchTimer=setInterval(()=>{
+   tick++;
+   $("matchClock").textContent=""+String(Math.floor(tick/2)).padStart(2,"0")+":00";
+   const events=["تمريرات متبادلة في وسط الملعب","هجمة خطيرة للفريق الأول","تصدي رائع من الحارس","الفريق الثاني يضغط بقوة","تسديدة تمر بجوار القائم","هجمة مرتدة سريعة"];
+   let talk=events[rand(events.length)];
+   if(Math.random()<(id==="football3"?0.17:0.13)){
+    if(Math.random()<0.5){h++;talk="⚽ جوووول للفريق الأول!";}
+    else{a++;talk="⚽ جوووول للفريق الثاني!";}
+    $("homeScore").textContent=h;$("awayScore").textContent=a;
+   }
+   $("matchTalk").textContent=talk;
+   if(tick>=30){
+    clearInterval(matchTimer);matchTimer=null;
+    $("matchTalk").textContent="صافرة النهاية! "+(h>a?"الفريق الأول فاز 🏆":h<a?"الفريق الثاني فاز":"المباراة انتهت بالتعادل");
+    $("gameResult").textContent="النتيجة النهائية: "+h+" - "+a;
+    if(h>a)money(20);
+   }
+  },700);
+ });
+}
+function penalties(area){
+ area.innerHTML='<div class="field"><div class="score" id="penScore">0 - 0</div><div class="commentary" id="penTalk">مباراة ضربات جزاء تلقائية من خمس ركلات لكل فريق.</div><div id="penClock">لم تبدأ الركلات</div></div>';
+ button(area,"ابدأ ضربات الجزاء",()=>{
+  if(matchTimer)return;
+  if(!spend(10))return;
+  let n=0,h=0,a=0;
+  $("penTalk").textContent="الحكم يجهز لتنفيذ الركلات...";
+  matchTimer=setInterval(()=>{
+   n++;
+   const goal1=Math.random()<0.72,goal2=Math.random()<0.72;
+   if(goal1)h++;if(goal2)a++;
+   $("penScore").textContent=h+" - "+a;
+   $("penClock").textContent="الركلة "+n+" من 5";
+   $("penTalk").textContent="الفريق الأول "+(goal1?"يسجل ⚽":"يهدر!")+" | الفريق الثاني "+(goal2?"يسجل ⚽":"يهدر!");
+   if(n>=5){
+    clearInterval(matchTimer);matchTimer=null;
+    if(h===a){
+     $("penTalk").textContent="تعادل! ركلات إضافية.";
+     $("gameResult").textContent="انتهت الركلات الأساسية بالتعادل.";
+    }else{
+     $("penTalk").textContent=h>a?"الفريق الأول فاز بركلات الترجيح 🏆":"الفريق الثاني فاز بركلات الترجيح 🏆";
+     $("gameResult").textContent="النتيجة النهائية "+h+" - "+a;
+     if(h>a)money(20);
+    }
+   }
+  },850);
+ });
+}
+function blackjack(area){
+ let p=[],d=[];
+ area.innerHTML='<div>أوراقك</div><div class="big" id="pCards">—</div><div>أوراق الموزع</div><div class="big" id="dCards">—</div>';
+ const draw=()=>["A","2","3","4","5","6","7","8","9","10","J","Q","K"][rand(13)];
+ const score=x=>x.reduce((s,c)=>s+(c==="A"?11:["J","Q","K"].includes(c)?10:+c),0);
+ button(area,"جولة جديدة - 10 نقاط",()=>{
+  if(!spend(10))return;p=[draw(),draw()];d=[draw(),draw()];
+  $("pCards").textContent=p.join("  ");$("dCards").textContent="🂠 "+d[1];
+  $("gameResult").textContent="اسحب ورقة أو قف.";
+ });
+ button(area,"اسحب ورقة",()=>{
+  if(!p.length)return;p.push(draw());$("pCards").textContent=p.join("  ");
+  if(score(p)>21)$("gameResult").textContent="تجاوزت 21! انتهت الجولة.";
+ });
+ button(area,"قف واحسب النتيجة",()=>{
+  if(!p.length)return;
+  while(score(d)<17)d.push(draw());
+  $("dCards").textContent=d.join("  ");
+  if(score(p)<=21&&(score(d)>21||score(p)>score(d))){money(20);$("gameResult").textContent="فزت! ربحت 20 نقطة."}
+  else if(score(p)===score(d)){$("gameResult").textContent="تعادل."}
+  else $("gameResult").textContent="الموزع فاز.";
+  p=[];
+ });
+}
+function guess(area){
+ const secret=1+rand(10);
+ area.innerHTML='<p>اختر رقماً من 1 إلى 10</p><input id="guessInput" type="number" min="1" max="10" placeholder="رقمك">';
+ button(area,"تخمين - 10 نقاط",()=>{
+  if(!spend(10))return;
+  const n=Number($("guessInput").value);
+  if(n===secret){money(50);$("gameResult").textContent="صحيح! ربحت 50 نقطة 🎉"}
+  else $("gameResult").textContent="الرقم الصحيح كان "+secret+". جرب مرة أخرى.";
+ });
+}
+function mines(area){
+ let safe=0;
+ area.innerHTML='<p>اختر صندوقاً من ثلاثة. يوجد صندوقان آمنان وصندوق خطر.</p><div id="mineChoices"></div>';
+ for(let i=0;i<3;i++)button($("mineChoices"),"صندوق "+(i+1),()=>{
+  if(safe!==0)return;
+  if(!spend(10))return;
+  if(rand(3)===0){$("gameResult").textContent="💣 وجدت اللغم! انتهت الجولة."}
+  else{safe=1;money(15);$("gameResult").textContent="💎 صندوق آمن! ربحت 15 نقطة. افتح جولة جديدة للعب مرة أخرى."}
+ });
+}
+function higher(area){
+ let current=1+rand(13);
+ area.innerHTML='<div class="big" id="currentCard">'+current+'</div><p>هل الرقم التالي أعلى أم أقل؟</p>';
+ button(area,"أعلى",()=>play(1));button(area,"أقل",()=>play(-1));
+ function play(dir){
+  if(!spend(10))return;
+  const next=1+rand(13);
+  $("currentCard").textContent=next;
+  if((dir===1&&next>current)||(dir===-1&&next<current)){money(20);$("gameResult").textContent="توقع صحيح! ربحت 20 نقطة."}
+  else $("gameResult").textContent="التوقع لم يكن صحيحاً.";
+  current=next;
+ }
+}
+function generic(area,id){
+ const info={
+ roulette:"اختيار لون عشوائي من الأحمر والأسود والأخضر.",
+ poker:"محاكاة سحب يد ورق عشوائية ومقارنة قوتها.",
+ dice:"ارمِ النرد وشاهد الرقم الناتج.",
+ coin:"اختر صورة أو كتابة قبل رمي العملة.",
+ gems:"اختر صندوقاً للبحث عن جوهرة.",
+ mystery:"افتح صندوقاً غامضاً واكتشف جائزته.",
+ target:"اختبر حظك في إصابة الهدف.",
+ match:"اكشف رمزين وحاول الحصول على تطابق.",
+ horses:"شاهد سباق الخيول التلقائي.",
+ ladder:"اصعد درجات السلم واكتشف النتيجة.",
+ magic:"اسأل الكرة السحرية سؤالاً.",
+ twodice:"ارمِ حجرَي نرد واجمع الرقمين.",
+ lucky:"اختبر الرقم المحظوظ.",
+ rocket:"شاهد الصاروخ في رحلة تجريبية."
+ };
+ area.innerHTML='<div class="big" id="genericIcon">🎮</div><div class="commentary">'+(info[id]||"جولة ترفيهية تجريبية.")+'</div>';
+ button(area,"ابدأ الجولة - 10 نقاط",()=>{
+  if(!spend(10))return;
+  const outcomes=["مبروك! ربحت 20 نقطة 🎉","نتيجة رائعة! ربحت 10 نقاط","لم يحالفك الحظ هذه المرة","جولة مميزة! ربحت 30 نقطة","انتهت الجولة دون مكسب"];
+  const win=[20,10,0,30,0][rand(5)];
+  if(win)money(win);
+  $("genericIcon").textContent=["🎉","⭐","🍀","🏆","🎲"][rand(5)];
+  $("gameResult").textContent=outcomes[win===30?3:win===20?0:win===10?1:4];
+ });
+}
+document.addEventListener("click",e=>{
+ const p=e.target.closest("[data-page]");
+ if(p){e.preventDefault();showPage(p.dataset.page);return}
+ const g=e.target.closest("[data-game]");
+ if(g){e.preventDefault();openGame(g.dataset.game)}
+ const f=e.target.closest("[data-filter]");
+ if(f){
+  document.querySelectorAll("[data-filter]").forEach(x=>x.classList.remove("active"));
+  f.classList.add("active");
+  const v=f.dataset.filter;
+  $("gameList").innerHTML=games.filter(x=>v==="all"||x[3]===v).map(card).join("");
+ }
 });
-$("hitBJ").addEventListener("click",function(){
- if(!bjActive){$("bjResult").textContent="ابدأ جولة جديدة أولاً.";return;}
- player.push(card());drawCards();
- if(score(player)>=21)finishBJ();
-});
-$("standBJ").addEventListener("click",function(){
- if(!bjActive){$("bjResult").textContent="ابدأ جولة جديدة أولاً.";return;}
- finishBJ();
-});
-$("resetBalance").addEventListener("click",function(){
- balance=1000;updateBalance();
- $("slotResult").textContent="";
- $("wheelResult").textContent="";
- $("bjResult").textContent="تمت إعادة الرصيد التجريبي.";
-});
-updateBalance();
+$("resetBalance").addEventListener("click",()=>{balance=1000;updateBalance()});
+renderGames();updateBalance();
 showPage("home");
 })();
 </script>
