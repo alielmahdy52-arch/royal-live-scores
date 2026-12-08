@@ -1,4 +1,5 @@
 
+ 
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
@@ -50,6 +51,14 @@ input{width:100px;background:#111;color:white;border:1px solid #b88d39;border-ra
 .football-field{position:relative;height:290px;max-width:620px;margin:12px auto;background:repeating-linear-gradient(90deg,#19733c 0 12.5%,#218348 12.5% 25%);border:5px solid white;border-radius:10px;overflow:hidden}
 .football-field:before{content:"";position:absolute;top:0;bottom:0;left:50%;border-left:2px solid #fff}
 .football-field:after{content:"";position:absolute;width:90px;height:90px;border:2px solid white;border-radius:50%;top:50%;left:50%;transform:translate(-50%,-50%)}
+.prediction-panel{background:#151515;border:1px solid #b88d39;border-radius:12px;padding:12px;margin:12px auto;max-width:650px;text-align:right}
+.prediction-panel h3{color:#f0d273;text-align:center;margin:8px}
+.prediction-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}
+.prediction-cell{background:#262626;border-radius:8px;padding:9px 5px;text-align:center;font-size:13px}
+.prediction-cell b{display:block;color:#ffdc70;font-size:18px;margin-top:5px}
+.player{width:30px;height:30px;border-radius:50%;display:grid;place-items:center;background:#f6f6f6;font-size:21px;box-shadow:0 1px 5px #111}
+.player.team1{border:2px solid #164dff}.player.team2{border:2px solid #e32929}
+.goal.right{left:auto;right:0;border:4px solid white;border-right:0}
 .goal{position:absolute;left:0;top:32%;height:36%;width:34px;border:4px solid white;border-left:0;background:#ffffff18}
 .player{position:absolute;font-size:27px;z-index:2;transition:all .4s}
 .ball{position:absolute;z-index:4;font-size:24px;left:48%;top:48%;transition:all .4s}
@@ -199,7 +208,7 @@ function slots(a,id){
  a.innerHTML='<div class="reels"><div class="reel" id="r1">🍒</div><div class="reel" id="r2">🍋</div><div class="reel" id="r3">⭐</div></div>';
  btn(a,"لف البكرات - 10 نقاط",()=>{
   if(!spend(10))return;let count=0;
-  const spin=every(()=>{["r1","r2","r3"].forEach(x=>$(x).textContent=icons[rand(icons.length)]);count++;if(count>=13){stop();let vals=[icons[rand(icons.length)],icons[rand(icons.length)],icons[rand(icons.length)]];["r1","r2","r3"].forEach((x,i)=>$(x).textContent=vals[i]);if(vals.every(x=>x===vals[0])){reward(100);message("🎉 ثلاثة رموز متطابقة! ربحت 100 نقطة")}else if(vals[0]===vals[1]||vals[1]===vals[2]||vals[0]===vals[2]){reward(20);message("رمزان متطابقان! ربحت 20 نقطة")}else message("حظ أوفر في الجولة القادمة");}},100);
+  every(()=>{["r1","r2","r3"].forEach(x=>$(x).textContent=icons[rand(icons.length)]);count++;if(count>=13){stop();let vals=[icons[rand(icons.length)],icons[rand(icons.length)],icons[rand(icons.length)]];["r1","r2","r3"].forEach((x,i)=>$(x).textContent=vals[i]);if(vals.every(x=>x===vals[0])){reward(100);message("🎉 ثلاثة رموز متطابقة! ربحت 100 نقطة")}else if(vals[0]===vals[1]||vals[1]===vals[2]||vals[0]===vals[2]){reward(20);message("رمزان متطابقان! ربحت 20 نقطة")}else message("حظ أوفر في الجولة القادمة");}},100);
  });
 }
 function wheel(a,id){
@@ -211,24 +220,53 @@ function wheel(a,id){
  });
 }
 function football(a,count){
- let players=count===3?[[12,25],[12,68],[38,48],[82,25],[82,68],[62,48]]:[[10,18],[10,42],[10,72],[34,25],[34,65],[88,18],[88,42],[88,72],[65,25],[65,65]];
- let playerHTML=players.map((p,i)=>`<div class="player" id="p${i}" style="left:${p[0]}%;top:${p[1]}%">👤</div>`).join("");
- a.innerHTML=`<div class="scoreboard"><span id="hs">0</span> - <span id="as">0</span><div class="small" id="clock">00:00</div></div><div class="football-field"><div class="goal"></div>${playerHTML}<div class="ball" id="ball">⚽</div></div><div class="matchlog" id="matchLog">الملعب جاهز. ابدأ المباراة التلقائية.</div>`;
- btn(a,"▶ ابدأ المباراة",()=>{
-  if(matchStarted)return;if(!spend(10))return;matchStarted=true;let tick=0,h=0,v=0;
-  $("matchLog").textContent="صافرة البداية! انطلقت المباراة.";
+ const positions=count===3?[[12,22],[12,50],[12,78],[88,22],[88,50],[88,78]]:[[8,15],[8,35],[8,65],[8,85],[28,50],[92,15],[92,35],[92,65],[92,85],[72,50]];
+ const players=positions.map((p,i)=>({x:p[0],y:p[1],team:i<count?1:2}));
+ const playerHTML=players.map((p,i)=>'<div class="player '+(p.team===1?'team1':'team2')+'" id="p'+i+'" style="left:'+p.x+'%;top:'+p.y+'%">'+(p.team===1?'🏃🏻':'🏃🏽')+'</div>').join('');
+ a.innerHTML='<div class="scoreboard"><span id="hs">0</span> - <span id="as">0</span><div class="small" id="clock">الدقيقة 0</div><div class="small" id="halfLabel">الشوط الأول</div></div>'+
+ '<div class="football-field"><div class="goal"></div><div class="goal right"></div>'+playerHTML+'<div class="ball" id="ball">⚽</div></div>'+
+ '<div class="matchlog" id="matchLog">الملعب جاهز. ابدأ المباراة لمشاهدة اللاعبين وهم يجرون ويمررون ويسددون.</div>'+
+ '<div class="prediction-panel"><h3>📊 توقعات مباشرة للمباراة</h3><div class="small" style="text-align:center">نسب محاكاة تقديرية تتغير مع الدقيقة والنتيجة وليست ضماناً</div>'+
+ '<div class="prediction-grid" id="winnerOdds"></div><h3>⚽ إجمالي الأهداف</h3><div class="prediction-grid" id="goalOdds"></div>'+
+ '<h3>🏁 نتيجة الشوط الأول المتوقعة</h3><div class="prediction-grid" id="halfForecast"></div>'+
+ '<h3>🏆 نتيجة المباراة كاملة المتوقعة</h3><div class="prediction-grid" id="fullForecast"></div></div>';
+ const cell=(label,value)=>'<div class="prediction-cell">'+label+'<b>'+value+'%</b></div>';
+ const scoreCell=(label,score,pct)=>'<div class="prediction-cell">'+label+'<b>'+score+'</b><span class="small">'+pct+'% تقديري</span></div>';
+ function poisson(k,lambda){let p=Math.exp(-lambda);for(let i=1;i<=k;i++)p*=lambda/i;return p}
+ function updatePredictions(minute,h,v,halfH,halfV){
+  const remaining=(90-minute)/90;
+  const strength=Math.max(-3,Math.min(3,(h-v)*.72));
+  let raw=[Math.exp(strength),1,Math.exp(-strength)],norm=raw.reduce((x,y)=>x+y,0);
+  $("winnerOdds").innerHTML=[["فوز الفريق الأول",raw[0]],["تعادل",raw[1]],["فوز الفريق الثاني",raw[2]]].map(x=>cell(x[0],Math.round(x[1]/norm*100))).join("");
+  const expected=(h+v)+remaining*1.45;
+  const over=line=>{let threshold=Math.floor(line)+1,p=0;for(let k=0;k<threshold;k++)p+=poisson(k,expected);return Math.max(1,Math.min(99,Math.round((1-p)*100)))};
+  $("goalOdds").innerHTML=[0.5,1.5,2.5,3.5,4.5,5.5].map(line=>{let o=over(line);return '<div class="prediction-cell">أكثر من '+line+'<b>'+o+'%</b></div><div class="prediction-cell">أقل من '+line+'<b>'+(100-o)+'%</b></div>'}).join("");
+  const halfRemaining=Math.max(0,45-minute),halfExtra=Math.max(0,Math.round(halfRemaining*.018));
+  $("halfForecast").innerHTML=scoreCell("النتيجة الحالية",halfH+" - "+halfV,Math.max(5,Math.round(70-halfRemaining*.6)))+scoreCell("توقع الشوط",(halfH+Math.ceil(halfExtra/2))+" - "+(halfV+Math.floor(halfExtra/2)),Math.max(5,Math.round(30+halfRemaining*.5)));
+  const remGoals=Math.max(0,Math.round(remaining*1.45));
+  $("fullForecast").innerHTML=scoreCell("النتيجة الحالية",h+" - "+v,Math.max(5,Math.round(60-minute*.35)))+scoreCell("النتيجة المتوقعة",(h+Math.ceil(remGoals/2))+" - "+(v+Math.floor(remGoals/2)),Math.max(5,Math.round(35+minute*.35)));
+ }
+ updatePredictions(0,0,0,0,0);
+ btn(a,"▶ ابدأ المباراة - 10 نقاط",()=>{
+  if(matchStarted)return;if(!spend(10))return;matchStarted=true;
+  let minute=0,h=0,v=0,halfH=0,halfV=0;
+  $("matchLog").textContent="صافرة البداية! اللاعبون يتحركون والكرة بدأت تنتقل بينهم.";
   every(()=>{
-   tick++;$("clock").textContent="الدقيقة "+tick;
-   let bx=20+rand(65),by=15+rand(65);$("ball").style.left=bx+"%";$("ball").style.top=by+"%";
-   players.forEach((p,i)=>{let el=$("p"+i);el.style.left=Math.max(3,Math.min(90,p[0]+rand(15)-7))+"%";el.style.top=Math.max(5,Math.min(80,p[1]+rand(18)-9))+"%"});
-   let events=["هجمة سريعة!","تمريرات جميلة في وسط الملعب","الحارس يتصدى للكرة!","تسديدة خطيرة!","الفريقان يتبادلان الهجمات"];
-   let text=events[rand(events.length)];
-   if(Math.random()<.16){if(Math.random()<.5){h++;text="⚽ جوووول للفريق الأول!"}else{v++;text="⚽ جوووول للفريق الثاني!"}$("hs").textContent=h;$("as").textContent=v}
-   $("matchLog").textContent=text;
-   if(tick>=30){stop();$("matchLog").textContent="صافرة النهاية! "+(h>v?"فاز الفريق الأول 🏆":v>h?"فاز الفريق الثاني":"تعادل الفريقان");message("النتيجة النهائية "+h+" - "+v);if(h>v)reward(20)}
+   minute++;$("clock").textContent="الدقيقة "+minute;
+   $("halfLabel").textContent=minute<=45?"الشوط الأول":"الشوط الثاني";
+   $("ball").style.left=(15+rand(70))+"%";$("ball").style.top=(12+rand(72))+"%";
+   players.forEach((p,i)=>{p.x=Math.max(4,Math.min(94,p.x+rand(25)-12));p.y=Math.max(5,Math.min(84,p.y+rand(23)-11));$("p"+i).style.left=p.x+"%";$("p"+i).style.top=p.y+"%"});
+   let event=["تمريرات متبادلة في وسط الملعب","لاعب ينطلق بالكرة نحو المرمى","تمريرة بينية رائعة!","المدافع يقطع الكرة ويبدأ هجمة مرتدة","تسديدة قوية والحارس يتصدى لها!","الكرة تنتقل بين اللاعبين في هجمة منظمة"][rand(6)];
+   if(Math.random()<.045){if(Math.random()<.5){h++;event="⚽ جوووول للفريق الأول!";$("ball").style.left="2%"}else{v++;event="⚽ جوووول للفريق الثاني!";$("ball").style.left="94%"}$("hs").textContent=h;$("as").textContent=v}
+   if(minute===45){halfH=h;halfV=v;event="⏸️ نهاية الشوط الأول: "+halfH+" - "+halfV}
+   if(minute===46)event="▶️ بداية الشوط الثاني!";
+   $("matchLog").textContent=event;
+   updatePredictions(minute,h,v,halfH,halfV);
+   if(minute>=90){stop();$("matchLog").textContent="صافرة النهاية! "+h+" - "+v+(h>v?" | فاز الفريق الأول 🏆":v>h?" | فاز الفريق الثاني 🏆":" | تعادل الفريقان");$("halfForecast").innerHTML=scoreCell("نتيجة الشوط الأول",halfH+" - "+halfV,100);$("fullForecast").innerHTML=scoreCell("النتيجة النهائية",h+" - "+v,100);message("نتيجة الشوط الأول: "+halfH+" - "+halfV+" | النتيجة النهائية: "+h+" - "+v);if(h>v)reward(20)}
   },650);
  });
 }
+
 function penalties(a){
  a.innerHTML='<div class="scoreboard" id="penScore">0 - 0</div><div class="goalbox"><div class="net"></div><div class="keeper" id="keeper">🧤</div><div class="shooter">🧍</div><div class="soccerball" id="sball">⚽</div></div><div class="matchlog" id="penLog">خمس ركلات لكل فريق. شاهد التسديد والتصدي.</div>';
  btn(a,"ابدأ ضربات الجزاء",()=>{
@@ -297,6 +335,7 @@ function poker(a){
  a.innerHTML='<div class="cards" id="pokerCards"></div>';
  btn(a,"اسحب خمس ورقات - 10 نقاط",()=>{if(!spend(10))return;let deck=["A","K","Q","J","10","9","8","7","6","5","4","3","2"];let cards=[];for(let i=0;i<5;i++)cards.push(deck[rand(deck.length)]);$("pokerCards").innerHTML=cards.map(x=>`<div class="playcard">${x} ♠</div>`).join("");message("هذه يدك التجريبية. جرّب جولة أخرى!")});
 }
+
 function challenge(a,id){
  let content=id==="target"?"🎯":id==="ladder"?"🪜":"🍀";
  a.innerHTML=`<div class="animated-icon bounce" id="challengeIcon">${content}</div><div class="matchlog" id="challengeText">اختبر مهارتك في هذه الجولة.</div>`;
@@ -313,3 +352,4 @@ render();update();page("home");
 </script>
 </body>
 </html>
+
