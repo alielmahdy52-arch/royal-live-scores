@@ -1,4 +1,746 @@
 
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#101318">
+<title>ROYAL CASINO | كازينو رويال</title>
+<style>
+:root{
+ --bg:#101318;--panel:#1b2028;--panel2:#242b35;
+ --gold:#e4bd61;--gold2:#a77c2d;--text:#f4f5f7;
+ --muted:#9ca6b2;--green:#168b62;--red:#df5555;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font-family:Arial,Tahoma,sans-serif}
+button,input{font:inherit}
+button{cursor:pointer}
+header{
+ position:sticky;top:0;z-index:20;background:#151a20;
+ border-bottom:1px solid #343b45;padding:12px 15px;
+ display:flex;align-items:center;justify-content:space-between;gap:10px
+}
+.brand{font-size:23px;font-weight:900;color:var(--gold);letter-spacing:1px}
+.brand small{display:block;font-size:11px;color:#ddd;letter-spacing:0}
+.balance{
+ background:#292f38;border:1px solid #79602e;border-radius:8px;
+ padding:9px 12px;color:var(--gold);font-weight:bold
+}
+nav{
+ display:flex;gap:7px;padding:10px;background:#191e25;
+ overflow-x:auto;border-bottom:1px solid #303741
+}
+nav button,.tab{
+ white-space:nowrap;border:0;border-radius:6px;padding:10px 14px;
+ background:#2a3039;color:#e6e8eb
+}
+nav button.active,.tab.active{background:var(--gold);color:#171717;font-weight:bold}
+.page{max-width:1250px;margin:auto;padding:12px}
+.sports-layout{
+ display:grid;grid-template-columns:minmax(0,1fr) 285px;
+ gap:12px;align-items:start
+}
+.panel{
+ background:var(--panel);border:1px solid #343d48;
+ border-radius:9px;padding:12px;margin-bottom:12px
+}
+.section-title{
+ display:flex;align-items:center;justify-content:space-between;
+ color:var(--gold);font-size:17px;font-weight:bold;margin-bottom:12px
+}
+.sportbar,.filterbar{display:flex;gap:7px;overflow-x:auto;padding:4px 0 10px}
+.sportbar button,.filterbar button{
+ flex-shrink:0;background:#29313b;color:#eee;
+ border:1px solid #414b58;border-radius:6px;padding:9px 13px
+}
+.sportbar button.active,.filterbar button.active{
+ background:var(--gold);color:#171717;border-color:var(--gold)
+}
+.league-title{
+ background:#29313b;padding:11px;border-radius:6px;
+ margin:12px 0 6px;color:var(--gold);font-weight:bold
+}
+.fixture{
+ background:#1c222a;border:1px solid #35404c;
+ border-radius:8px;padding:12px;margin:7px 0
+}
+.fixture-top{
+ display:flex;justify-content:space-between;gap:8px;
+ color:var(--muted);font-size:11px;margin-bottom:12px
+}
+.live{color:#ff6666;font-weight:bold}
+.teams{
+ display:grid;grid-template-columns:1fr 65px 1fr;
+ align-items:center;gap:5px
+}
+.team{font-size:14px;font-weight:bold}
+.team:last-child{text-align:left}
+.score{text-align:center;font-size:20px;font-weight:bold}
+.score small{display:block;font-size:10px;color:var(--muted);font-weight:normal}
+.odds{
+ display:grid;grid-template-columns:repeat(3,minmax(0,1fr));
+ gap:6px;margin-top:12px
+}
+.odd{
+ background:#303945;color:#fff;border:1px solid #465260;
+ border-radius:6px;padding:9px 3px;min-width:0
+}
+.odd span{display:block;font-size:10px;color:#bdc6d0}
+.odd b{display:block;color:var(--gold);font-size:15px;margin-top:4px}
+.odd.selected{border:2px solid var(--gold);background:#49402d}
+.ticket{background:#1b222a;border:1px solid #68552e;border-radius:9px;padding:13px}
+.ticket h3{color:var(--gold);margin:0 0 12px}
+.ticket-empty{color:var(--muted);font-size:13px;text-align:center;padding:18px 4px}
+.ticket input{
+ width:100%;background:#10151b;color:#fff;border:1px solid #4a5562;
+ border-radius:6px;padding:11px;margin:7px 0
+}
+.amounts{display:flex;flex-wrap:wrap;gap:5px;margin:7px 0}
+.amounts button{
+ background:#303945;color:#fff;border:0;border-radius:5px;padding:8px 10px
+}
+.amounts button.active{background:var(--gold);color:#111}
+.primary{
+ width:100%;border:0;border-radius:7px;background:var(--gold);
+ color:#171717;font-weight:bold;padding:12px;margin-top:8px
+}
+.secondary{
+ background:#303945;color:#eee;border:1px solid #46515c;
+ border-radius:6px;padding:9px
+}
+.muted{color:var(--muted);font-size:12px;line-height:1.7}
+.games-grid{
+ display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px
+}
+.game-card{
+ background:#242c36;border:1px solid #414b57;border-radius:8px;
+ padding:15px 7px;text-align:center;color:#fff;min-height:85px
+}
+.game-card .emoji{font-size:25px;display:block;margin-bottom:7px}
+.game-card b{font-size:12px}
+.game-card:active{border-color:var(--gold)}
+.hidden{display:none!important}
+@media(max-width:760px){
+ .sports-layout{grid-template-columns:1fr}
+ .sports-side{order:-1}
+ .sports-side .side-extra{display:none}
+ .games-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
+ .page{padding:8px}
+}
+@media(min-width:761px){
+ .sports-side{position:sticky;top:115px}
+}
+</style>
+</head>
+<body>
+<header>
+ <div class="brand">ROYAL <small>كازينو رويال</small></div>
+ <div class="balance">رصيدك: <span id="balance">1000</span> نقطة</div>
+</header>
+<nav>
+ <button class="active" data-page="home">الرئيسية</button>
+ <button data-page="games">الألعاب</button>
+ <button data-page="wallet">المحفظة</button>
+ <button data-page="history">سجل اللعب</button>
+</nav>
+<main class="page">
+<section id="home">
+ <div class="sports-layout">
+  <div class="sports-main">
+   <div class="panel">
+    <div class="section-title">⚽ مركز المباريات</div>
+    <div class="sportbar" id="sportsTabs">
+     <button class="active" data-sport="all">كل الرياضات</button>
+     <button data-sport="football">⚽ كرة القدم</button>
+     <button data-sport="basketball">🏀 السلة</button>
+     <button data-sport="tennis">🎾 التنس</button>
+     <button data-sport="volleyball">🏐 الطائرة</button>
+     <button data-sport="esports">🎮 إلكترونية</button>
+    </div>
+    <div class="filterbar" id="filters">
+     <button class="active" data-filter="all">كل المباريات</button>
+     <button data-filter="live">مباشر</button>
+     <button data-filter="upcoming">قادمة</button>
+    </div>
+   </div>
+   <div id="fixtures"></div>
+   <div class="panel">
+    <div class="section-title">🎮 ألعاب رويال</div>
+    <div class="games-grid" id="homeGames"></div>
+    <button class="primary" onclick="showPage('games')">عرض كل الألعاب</button>
+   </div>
+  </div>
+  <aside class="sports-side">
+   <div class="ticket">
+    <h3>🎟️ قسيمة التوقعات</h3>
+    <div id="ticketContent" class="ticket-empty">اختار توقع من إحدى المباريات</div>
+    <div id="stakeArea" class="hidden">
+     <div class="muted">قيمة النقاط الافتراضية</div>
+     <div class="amounts">
+      <button data-amount="50">50</button>
+      <button data-amount="100">100</button>
+      <button data-amount="250">250</button>
+      <button data-amount="500">500</button>
+      <button data-amount="1000">1000</button>
+     </div>
+     <input id="stake" type="number" min="50" value="50" placeholder="أدخل النقاط">
+     <div class="muted">العائد المحتمل: <b id="potential">0</b> نقطة</div>
+     <button class="primary" id="placeBet">تأكيد التوقع التجريبي</button>
+     <button class="secondary" style="width:100%;margin-top:7px" id="clearTicket">إلغاء الاختيار</button>
+    </div>
+   </div>
+   <div class="panel side-extra">
+    <div class="section-title">معلومات رويال</div>
+    <div class="muted">مباريات وألعاب تجريبية للتسلية بالنقاط الافتراضية فقط. لا توجد إيداعات أو سحوبات أو أموال حقيقية.</div>
+   </div>
+  </aside>
+ </div>
+</section>
+
+<section id="games" class="hidden">
+ <div class="panel">
+  <div class="section-title">🎮 جميع ألعاب ROYAL</div>
+  <div class="muted">ألعاب محاكاة ترفيهية بالنقاط الافتراضية.</div>
+  <div class="games-grid" id="allGames"></div>
+ </div>
+ <div class="panel hidden" id="gameArea">
+  <div class="section-title">
+   <span id="gameTitle">اللعبة</span>
+   <button class="secondary" onclick="closeGame()">رجوع</button>
+  </div>
+  <div id="gameContent"></div>
+ </div>
+</section>
+
+<section id="wallet" class="hidden">
+ <div class="panel">
+  <div class="section-title">👑 محفظة رويال الافتراضية</div>
+  <div style="font-size:28px;color:var(--gold);font-weight:bold">
+   <span id="walletBalance">1000</span> نقطة
+  </div>
+  <p class="muted">هذا رصيد تجريبي داخل اللعبة فقط، وليس له قيمة نقدية.</p>
+  <button class="primary" onclick="resetWallet()">إعادة الرصيد التجريبي إلى 1000</button>
+ </div>
+</section>
+
+<section id="history" class="hidden">
+ <div class="panel">
+  <div class="section-title">📜 سجل اللعب والتوقعات</div>
+  <div id="historyList" class="muted">لا توجد عمليات حتى الآن.</div>
+ </div>
+</section>
+</main>
+
+<div id="toast" style="
+ position:fixed;bottom:20px;left:50%;transform:translateX(-50%);
+ background:#303945;color:white;padding:12px 18px;border-radius:8px;
+ display:none;z-index:1000;max-width:90%;text-align:center
+"></div>
+
+<script>
+"use strict";
+
+let balance=1000;
+let selected=null;
+let selectedAmount=50;
+let history=[];
+let activeGame=null;
+let matchTimer=null;
+let matchState=null;
+
+const $=id=>document.getElementById(id);
+
+const demoFixtures=[
+ {id:1,sport:"football",league:"الدوري الملكي التجريبي",home:"الصقور",away:"الملوك",time:"مباشر",minute:36,score:"1 - 0",odds:[1.85,3.25,4.1]},
+ {id:2,sport:"football",league:"بطولة الأبطال التجريبية",home:"النمور",away:"الأسود",time:"مباشر",minute:62,score:"1 - 1",odds:[2.3,2.7,2.9]},
+ {id:3,sport:"football",league:"الدوري الملكي التجريبي",home:"الفرسان",away:"النسور",time:"قادمة",minute:0,score:"- : -",odds:[2.05,3.1,3.4]},
+ {id:4,sport:"basketball",league:"دوري السلة التجريبي",home:"البرق",away:"العاصفة",time:"مباشر",minute:18,score:"42 - 38",odds:[1.7,0,2.1]},
+ {id:5,sport:"tennis",league:"بطولة التنس التجريبية",home:"اللاعب الأول",away:"اللاعب الثاني",time:"قادمة",minute:0,score:"- : -",odds:[1.9,0,1.9]},
+ {id:6,sport:"volleyball",league:"دوري الطائرة التجريبي",home:"النجوم",away:"الأبطال",time:"قادمة",minute:0,score:"- : -",odds:[1.8,0,2.0]},
+ {id:7,sport:"esports",league:"بطولة إلكترونية تجريبية",home:"ROYAL A",away:"ROYAL B",time:"مباشر",minute:12,score:"2 - 1",odds:[1.75,3.2,2.3]}
+];
+
+const gameList=[
+ ["crash","✈️","الطيارة"],["slots","🎰","السلوت"],["wheel","🎡","عجلة الحظ"],
+ ["dice","🎲","النرد"],["coin","🪙","العملة"],["blackjack","🃏","بلاك جاك"],
+ ["roulette","🔴","الروليت"],["higher","📈","أعلى أو أقل"],["guess","❓","خمن الرقم"],
+ ["mines","💎","الألغام"],["gems","💠","الجواهر"],["memory","🧠","الذاكرة"],
+ ["football3","⚽","كرة 3 ضد 3"],["football5","🏟️","كرة 5 ضد 5"],
+ ["penalties","🥅","ضربات الجزاء"],["basket","🏀","السلة"],
+ ["horses","🐎","سباق الخيول"],["cards","🂡","الكروت"],
+ ["magic","🎩","السحر"],["treasure","🏆","الكنز"],
+ ["rocket","🚀","الصاروخ"],["puzzle","🧩","الألغاز"],
+ ["target","🎯","التصويب"],["cups","🥤","الكؤوس"],
+ ["dice2","🎲","زوج النرد"],["color","🌈","اختيار اللون"],
+ ["tower","🗼","البرج"],["challenge","🔥","التحدي"]
+];
+
+function toast(message){
+ $("toast").textContent=message;
+ $("toast").style.display="block";
+ clearTimeout(toast.timer);
+ toast.timer=setTimeout(()=>$("toast").style.display="none",2400);
+}
+
+function update(){
+ $("balance").textContent=balance;
+ $("walletBalance").textContent=balance;
+ $("potential").textContent=selected?Math.floor(selected.odds*Number($("stake").value||0)):0;
+}
+
+function spend(amount){
+ if(!Number.isFinite(amount)||amount<1||amount>balance)return false;
+ balance-=amount;update();return true;
+}
+function reward(amount){
+ balance+=amount;update();
+}
+function resetWallet(){
+ balance=1000;update();toast("تمت إعادة الرصيد التجريبي");
+}
+
+function showPage(name){
+ document.querySelectorAll("main>section").forEach(s=>s.classList.add("hidden"));
+ $(name).classList.remove("hidden");
+ document.querySelectorAll("nav button").forEach(b=>b.classList.toggle("active",b.dataset.page===name));
+ if(name==="wallet")update();
+ if(name==="history")renderHistory();
+ window.scrollTo({top:0,behavior:"smooth"});
+}
+
+document.querySelectorAll("nav button").forEach(b=>{
+ b.addEventListener("click",()=>showPage(b.dataset.page));
+});
+
+function renderFixtures(){
+ const sport=document.querySelector("#sportsTabs .active").dataset.sport;
+ const filter=document.querySelector("#filters .active").dataset.filter;
+ const items=demoFixtures.filter(f=>(sport==="all"||f.sport===sport)&&(filter==="all"||f.time===filter));
+ const root=$("fixtures");root.innerHTML="";
+ if(!items.length){root.innerHTML='<div class="panel muted">لا توجد مباريات في هذا التصنيف.</div>';return;}
+ let league="";
+ items.forEach(f=>{
+  if(league!==f.league){
+   league=f.league;
+   const h=document.createElement("div");h.className="league-title";h.textContent="🏆 "+league;root.appendChild(h);
+  }
+  const card=document.createElement("div");card.className="fixture";
+  const live=f.time==="مباشر";
+  const oddsNames=f.sport==="football"?["فوز صاحب الأرض","تعادل","فوز الضيف"]:["صاحب الأرض","—","الضيف"];
+  card.innerHTML=`
+   <div class="fixture-top"><span>${f.sport==="football"?"⚽":f.sport==="basketball"?"🏀":f.sport==="tennis"?"🎾":f.sport==="volleyball"?"🏐":"🎮"} ${f.time==="مباشر"?'<b class="live">● مباشر</b>':"موعد تجريبي"}</span><span>${live?f.minute+" دقيقة":"مباراة تجريبية"}</span></div>
+   <div class="teams"><div class="team">${f.home}</div><div class="score">${f.score}<small>${live?"النتيجة الحالية":"قبل البداية"}</small></div><div class="team">${f.away}</div></div>
+   <div class="odds">
+    ${f.odds.map((o,i)=>`<button class="odd" data-fixture="${f.id}" data-outcome="${i}" ${o===0?"disabled":""}><span>${oddsNames[i]}</span><b>${o||"—"}</b></button>`).join("")}
+   </div>`;
+  root.appendChild(card);
+ });
+ root.querySelectorAll(".odd:not(:disabled)").forEach(b=>{
+  b.addEventListener("click",()=>chooseOutcome(Number(b.dataset.fixture),Number(b.dataset.outcome)));
+ });
+}
+
+document.querySelectorAll("#sportsTabs button").forEach(b=>{
+ b.addEventListener("click",()=>{
+  document.querySelectorAll("#sportsTabs button").forEach(x=>x.classList.remove("active"));
+  b.classList.add("active");renderFixtures();
+ });
+});
+document.querySelectorAll("#filters button").forEach(b=>{
+ b.addEventListener("click",()=>{
+  document.querySelectorAll("#filters button").forEach(x=>x.classList.remove("active"));
+  b.classList.add("active");renderFixtures();
+ });
+});
+
+function chooseOutcome(id,index){
+ const f=demoFixtures.find(x=>x.id===id);
+ if(!f)return;
+ if(f.odds[index]===0)return;
+ const labels=f.sport==="football"?["فوز "+f.home,"تعادل","فوز "+f.away]:["فوز "+f.home,"غير متاح","فوز "+f.away];
+ selected={id,home:f.home,away:f.away,label:labels[index],odds:f.odds[index]};
+ document.querySelectorAll(".odd").forEach(x=>x.classList.remove("selected"));
+ document.querySelector(`.odd[data-fixture="${id}"][data-outcome="${index}"]`).classList.add("selected");
+ $("ticketContent").className="ticket-choice";
+ $("ticketContent").innerHTML=`<b>${f.home} × ${f.away}</b><br>اختيارك: ${selected.label}<br>الاحتمال التجريبي: ${selected.odds}`;
+ $("stakeArea").classList.remove("hidden");update();
+}
+
+document.querySelectorAll("[data-amount]").forEach(b=>{
+ b.addEventListener("click",()=>{
+  selectedAmount=Number(b.dataset.amount);
+  $("stake").value=selectedAmount;
+  document.querySelectorAll("[data-amount]").forEach(x=>x.classList.toggle("active",x===b));
+  update();
+ });
+});
+$("stake").addEventListener("input",update);
+
+$("clearTicket").addEventListener("click",()=>{
+ selected=null;$("stakeArea").classList.add("hidden");
+ $("ticketContent").className="ticket-empty";
+ $("ticketContent").textContent="اختار توقع من إحدى المباريات";
+ document.querySelectorAll(".odd").forEach(x=>x.classList.remove("selected"));
+});
+
+$("placeBet").addEventListener("click",()=>{
+ if(!selected)return toast("اختار توقع أولاً");
+ const stake=Number($("stake").value);
+ if(!Number.isInteger(stake)||stake<50)return toast("الحد الأدنى 50 نقطة");
+ if(stake>balance)return toast("رصيدك لا يكفي");
+ if(!spend(stake))return;
+ const win=Math.random()<0.5;
+ const returned=win?Math.floor(stake*selected.odds):0;
+ if(returned)reward(returned);
+ history.unshift({title:selected.home+" × "+selected.away,choice:selected.label,stake,result:win?"نجاح تجريبي":"لم ينجح",returned});
+ toast(win?"نتيجة تجريبية ناجحة":"انتهى التوقع التجريبي");
+ selected=null;$("stakeArea").classList.add("hidden");
+ $("ticketContent").className="ticket-empty";
+ $("ticketContent").textContent="اختار توقع من إحدى المباريات";
+ document.querySelectorAll(".odd").forEach(x=>x.classList.remove("selected"));
+ renderHistory();
+});
+
+function renderHistory(){
+ $("historyList").innerHTML=history.length?history.map(h=>`
+ <div class="fixture"><b>${h.title}</b><br>
+ <span class="muted">${h.choice} — ${h.stake} نقطة — ${h.result} — العائد ${h.returned}</span></div>`).join(""):"لا توجد عمليات حتى الآن.";
+}
+
+function renderGameMenus(){
+ const html=gameList.map(g=>`<button class="game-card" onclick="openGame('${g[0]}')"><span class="emoji">${g[1]}</span><b>${g[2]}</b></button>`).join("");
+ $("homeGames").innerHTML=gameList.slice(0,9).map(g=>`<button class="game-card" onclick="openGame('${g[0]}')"><span class="emoji">${g[1]}</span><b>${g[2]}</b></button>`).join("");
+ $("allGames").innerHTML=html;
+}
+
+function closeGame(){
+ if(matchTimer)clearInterval(matchTimer);
+ matchTimer=null;$("gameArea").classList.add("hidden");activeGame=null;
+}
+function openGame(id){
+ showPage("games");activeGame=id;
+ $("gameArea").classList.remove("hidden");
+ const g=gameList.find(x=>x[0]===id);
+ $("gameTitle").textContent=g?g[2]:"لعبة رويال";
+ buildGame(id);
+ $("gameArea").scrollIntoView({behavior:"smooth"});
+}
+
+function gameButton(label,fn){
+ const b=document.createElement("button");b.className="primary";b.textContent=label;b.onclick=fn;return b;
+}
+function gameMessage(t){
+ const p=document.createElement("p");p.className="muted";p.textContent=t;return p;
+}
+function gamePanel(title,desc){
+ const root=$("gameContent");root.innerHTML="";
+ const h=document.createElement("h2");h.textContent=title;h.style.color="var(--gold)";
+ root.append(h,gameMessage(desc));return root;
+}
+function playRandom(label,stake,multiplier){
+ if(!Number.isInteger(stake)||stake<10)return toast("أقل مشاركة 10 نقاط");
+ if(!spend(stake))return toast("رصيدك لا يكفي");
+ const win=Math.random()<0.48;
+ const amount=win?Math.floor(stake*multiplier):0;
+ if(amount)reward(amount);
+ history.unshift({title:label,choice:"لعبة",stake,result:win?"فوز تجريبي":"خسارة تجريبية",returned:amount});
+ renderHistory();toast(win?"مبروك! ربحت نقاطاً افتراضية":"حظ أوفر في المرة القادمة");
+}
+function buildGame(id){
+ const root=$("gameContent");
+ if(id==="football3"||id==="football5"){football(id,id==="football3"?3:5);return;}
+ if(id==="penalties"){penalties();return;}
+ if(id==="crash"){crashGame();return;}
+ const defs={
+ slots:["السلوت","اختر دوراناً تجريبياً، والنتيجة عشوائية."],
+ wheel:["عجلة الحظ","جرّب حظك في دوران افتراضي."],
+ dice:["النرد","ارمِ النرد وحاول الحصول على رقم مرتفع."],
+ coin:["وجه أم كتابة","اختر توقعك قبل رمي العملة."],
+ blackjack:["بلاك جاك","اسحب بطاقة أو توقف، والهدف الاقتراب من 21."],
+ roulette:["الروليت","اختر لوناً ثم جرّب الحظ."],
+ higher:["أعلى أو أقل","خمّن هل الرقم القادم أعلى أم أقل."],
+ guess:["خمن الرقم","حاول تخمين رقم من 1 إلى 6."],
+ mines:["الألغام","اختر خانة آمنة من شبكة تجريبية."],
+ gems:["الجواهر","ابحث عن الجوهرة المخفية."],
+ memory:["الذاكرة","اختبر ذاكرتك في لعبة بسيطة."],
+ horses:["سباق الخيول","اختر حصانك وشاهد سباقاً عشوائياً."],
+ cards:["الكروت","اسحب بطاقة عشوائية."],
+ magic:["السحر","اختر صندوقاً واكتشف ما بداخله."],
+ treasure:["الكنز","ابحث عن الكنز المخفي."],
+ rocket:["الصاروخ","جرّب إطلاق الصاروخ الافتراضي."],
+ puzzle:["الألغاز","اختبر حظك في التحدي."],
+ target:["التصويب","حاول إصابة الهدف."],
+ cups:["الكؤوس","اختر الكأس الذي يخفي الكرة."],
+ dice2:["زوج النرد","حاول الحصول على مجموع مرتفع."],
+ color:["اختيار اللون","اختر اللون الصحيح."],
+ tower:["البرج","اصعد البرج في جولات تجريبية."],
+ challenge:["التحدي","اختبر حظك في تحدٍ سريع."]
+ };
+ const d=defs[id]||["لعبة رويال","تجربة ترفيهية بالنقاط الافتراضية."];
+ gamePanel(d[0],d[1]);
+ const stake=document.createElement("input");stake.type="number";stake.min="10";stake.value="50";stake.placeholder="النقاط";stake.style.cssText="width:100%;padding:12px;background:#10151b;color:white;border:1px solid #4a5562;border-radius:6px;margin:10px 0";
+ root.append(stake);
+ const choices=document.createElement("div");choices.className="games-grid";
+ const options=id==="coin"?["وجه","كتابة"]:id==="roulette"?["أحمر","أسود","أخضر"]:id==="higher"?["أعلى","أقل"]:id==="color"?["أحمر","أزرق","أخضر"]:["ابدأ"];
+ options.forEach((v,i)=>{
+  const b=document.createElement("button");b.className="game-card";b.textContent=v;
+  b.onclick=()=>{
+   const amount=Number(stake.value);
+   if(!Number.isInteger(amount)||amount<10)return toast("أقل مشاركة 10 نقاط");
+   playRandom(d[0]+" - "+v,amount,id==="slots"?4:id==="wheel"?3:id==="blackjack"?2:id==="roulette"?2.5:1.9);
+  };choices.append(b);
+ });
+ root.append(choices);
+}
+
+function crashGame(){
+ const root=gamePanel("✈️ لعبة الطيارة","راقب الطيارة وجرّب جولة افتراضية. النتيجة عشوائية.");
+ const stake=document.createElement("input");stake.type="number";stake.min="10";stake.value="50";stake.style.cssText="width:100%;padding:12px;background:#10151b;color:white;border:1px solid #4a5562;border-radius:6px;margin:10px 0";
+ const screen=document.createElement("div");screen.style.cssText="height:150px;background:linear-gradient(#172c44,#17251f);border-radius:9px;display:grid;place-items:center;font-size:36px;color:var(--gold);margin:10px 0";screen.textContent="✈️";
+ const result=document.createElement("div");result.className="muted";result.textContent="جاهز للإقلاع";
+ const b=gameButton("ابدأ الجولة",()=>{
+  const amount=Number(stake.value);if(!Number.isInteger(amount)||amount<10)return toast("أقل مشاركة 10 نقاط");
+  if(!spend(amount))return toast("رصيدك لا يكفي");
+  b.disabled=true;let mult=1;
+  const crashAt=1+Math.random()*4;
+  const timer=setInterval(()=>{
+   mult+=0.1;screen.textContent="✈️ "+mult.toFixed(1)+"x";
+   if(mult>=crashAt){
+    clearInterval(timer);result.textContent="انتهت الجولة عند "+mult.toFixed(1)+"x";
+    history.unshift({title:"الطيارة",choice:"جولة",stake:amount,result:"انتهت الجولة",returned:0});
+    renderHistory();b.disabled=false;
+   }
+  },180);
+  const cash=gameButton("سحب افتراضي",()=>{
+   if(mult>=crashAt)return;
+   clearInterval(timer);const ret=Math.floor(amount*mult);reward(ret);
+   result.textContent="سحبت "+ret+" نقطة افتراضية";
+   history.unshift({title:"الطيارة",choice:"سحب",stake:amount,result:"سحب ناجح",returned:ret});renderHistory();b.disabled=false;cash.disabled=true;
+  });root.append(cash);
+ });
+ root.append(stake,screen,result,b);
+}
+</script>
+
+<script>
+function football(id,count){
+ const root=gamePanel(
+  count+" ضد "+count+" — مباراة ROYAL",
+  "مباراة كرة قدم تجريبية تلقائية. اللاعبون يتحركون ويمررون ويسددون."
+ );
+ let score=[0,0],minute=0,half=[0,0],running=false;
+ let possession=0,ball={x:50,y:50},players=[];
+ let teamNames=["الفريق الأزرق","الفريق الأحمر"];
+ const field=document.createElement("div");
+ field.style.cssText="position:relative;width:100%;aspect-ratio:1.65;background:repeating-linear-gradient(90deg,#17683e 0 10%,#1b7547 10% 20%);border:3px solid #d8e7d7;border-radius:8px;overflow:hidden;margin:12px 0";
+ field.innerHTML=`
+ <div style="position:absolute;inset:0;border:2px solid #e5f1e5"></div>
+ <div style="position:absolute;top:0;bottom:0;left:50%;border-left:2px solid #e5f1e5"></div>
+ <div style="position:absolute;width:25%;height:42%;left:37.5%;top:29%;border:2px solid #e5f1e5;border-radius:50%"></div>
+ <div style="position:absolute;left:0;top:25%;width:12%;height:50%;border:2px solid #e5f1e5"></div>
+ <div style="position:absolute;right:0;top:25%;width:12%;height:50%;border:2px solid #e5f1e5"></div>
+ <div style="position:absolute;left:0;top:39%;width:3%;height:22%;border:2px solid white;background:#ddd5"></div>
+ <div style="position:absolute;right:0;top:39%;width:3%;height:22%;border:2px solid white;background:#ddd5"></div>
+ <div style="position:absolute;left:48%;top:48%;font-size:9px;color:white">ROYAL</div>`;
+ const dots=[];
+ for(let team=0;team<2;team++){
+  for(let i=0;i<count;i++){
+   const p=document.createElement("div");
+   p.style.cssText="position:absolute;width:25px;height:25px;border-radius:50%;display:grid;place-items:center;font-size:17px;border:2px solid white;box-shadow:0 1px 5px #000";
+   p.textContent="⚽";
+   p.style.background=team===0?"#1767e8":"#d73535";
+   const x=team===0?12+i*5:88-i*5;
+   const y=20+(i*60/Math.max(1,count-1));
+   p.style.left=x+"%";p.style.top=y+"%";
+   field.append(p);
+   dots.push({el:p,team,x,y,homeX:x,homeY:y});
+  }
+ }
+ const ballEl=document.createElement("div");
+ ballEl.textContent="⚽";
+ ballEl.style.cssText="position:absolute;left:50%;top:50%;font-size:19px;transform:translate(-50%,-50%);z-index:5";
+ field.append(ballEl);
+ const board=document.createElement("div");
+ board.style.cssText="background:#202832;padding:12px;border-radius:8px;text-align:center;font-size:20px;font-weight:bold;color:var(--gold)";
+ const minuteText=document.createElement("div");
+ minuteText.className="muted";minuteText.textContent="الدقيقة 0";
+ const commentary=document.createElement("div");
+ commentary.className="panel";commentary.textContent="الحكم يطلق صافرة البداية!";
+ const controls=document.createElement("div");
+ controls.className="panel";
+ controls.innerHTML=`
+ <div class="section-title">توقعات المباراة</div>
+ <div class="muted">اختار توقعاً تجريبياً بالنقاط الافتراضية قبل بداية المباراة.</div>
+ <div class="games-grid" id="footballMarkets">
+ <button class="game-card" data-pick="0">فوز الأزرق</button>
+ <button class="game-card" data-pick="1">تعادل</button>
+ <button class="game-card" data-pick="2">فوز الأحمر</button>
+ </div>
+ <div style="margin-top:12px;font-weight:bold;color:var(--gold)">إجمالي الأهداف</div>
+ <div class="games-grid" id="goalMarkets">
+ <button class="game-card" data-goal="0">أكثر من 0.5</button>
+ <button class="game-card" data-goal="1">أقل من 0.5</button>
+ <button class="game-card" data-goal="2">أكثر من 1.5</button>
+ <button class="game-card" data-goal="3">أقل من 1.5</button>
+ <button class="game-card" data-goal="4">أكثر من 2.5</button>
+ <button class="game-card" data-goal="5">أقل من 2.5</button>
+ <button class="game-card" data-goal="6">أكثر من 3.5</button>
+ <button class="game-card" data-goal="7">أقل من 3.5</button>
+ </div>
+ <div class="muted" id="footballOdds" style="margin-top:10px">النسب تتغير حسب مجريات المباراة.</div>
+ <input id="footballStake" type="number" min="50" value="50" style="width:100%;padding:12px;background:#10151b;color:white;border:1px solid #4a5562;border-radius:6px;margin:10px 0">
+ <button class="primary" id="footballBet">تأكيد التوقع</button>
+ <button class="primary" id="footballStart">▶ ابدأ المباراة</button>
+ `;
+ root.append(board,minuteText,field,commentary,controls);
+ let pick=null,goalPick=null;
+ const odds=[2.15,3.1,2.6];
+ const goalOdds=[1.15,8.0,1.65,2.2,2.1,1.65,3.2,1.25];
+ function selectMarket(selector,attribute,callback){
+  controls.querySelectorAll(selector+" button").forEach(b=>{
+   b.onclick=()=>{
+    controls.querySelectorAll(selector+" button").forEach(x=>x.classList.remove("selected"));
+    b.classList.add("selected");
+    callback(Number(b.getAttribute(attribute)));
+   };
+  });
+ }
+ selectMarket("#footballMarkets","data-pick",v=>{pick=v;});
+ selectMarket("#goalMarkets","data-goal",v=>{goalPick=v;});
+ function updateBoard(){
+  board.textContent=teamNames[0]+"  "+score[0]+" - "+score[1]+"  "+teamNames[1];
+  minuteText.textContent="الدقيقة "+minute+" | الشوط "+(minute<=45? "الأول":"الثاني");
+  const total=score[0]+score[1];
+  controls.querySelector("#footballOdds").textContent=
+   "النتيجة الحالية "+score[0]+" - "+score[1]+
+   " | إجمالي الأهداف "+total+
+   " | توقعات تجريبية متغيرة مع المباراة";
+ }
+ function movePlayers(){
+  const attack=possession===0?1:-1;
+  dots.forEach((p,i)=>{
+   const targetX=ball.x+(p.team===possession?attack*(8+(i%3)*3):-attack*(8+(i%3)*3));
+   const targetY=ball.y+(i%2?12:-12)+(Math.random()*12-6);
+   p.x+=(Math.max(5,Math.min(95,targetX))-p.x)*0.16;
+   p.y+=(Math.max(5,Math.min(88,targetY))-p.y)*0.16;
+   p.el.style.left=p.x+"%";p.el.style.top=p.y+"%";
+  });
+  ballEl.style.left=ball.x+"%";ballEl.style.top=ball.y+"%";
+ }
+ function goal(team){
+  score[team]++;
+  possession=1-team;
+  ball.x=50;ball.y=50;
+  commentary.textContent="⚽ جوووول! هدف للفريق "+(team===0?"الأزرق":"الأحمر")+"!";
+  updateBoard();
+ }
+ function finish(){
+  running=false;
+  clearInterval(matchTimer);matchTimer=null;
+  commentary.textContent="انتهت المباراة! النتيجة "+score[0]+" - "+score[1];
+  const result=document.createElement("div");
+  result.className="panel";
+  result.innerHTML="<b style='color:var(--gold)'>نتيجة المباراة النهائية</b><br>"+score[0]+" - "+score[1];
+  root.append(result);
+  if(pick!==null){
+   const actual=score[0]>score[1]?0:score[0]===score[1]?1:2;
+   result.innerHTML+="<br>"+(actual===pick?"توقع الفائز صحيح!":"التوقع لم يصب النتيجة.");
+  }
+  if(goalPick!==null){
+   const total=score[0]+score[1];
+   const line=Math.floor(goalPick/2)*1+0.5;
+   const over=goalPick%2===0;
+   const correct=over?total>line:total<line;
+   result.innerHTML+="<br>"+(correct?"توقع الأهداف صحيح!":"توقع الأهداف لم يصب.");
+  }
+  history.unshift({title:"مباراة "+count+" ضد "+count,choice:"نتيجة "+score.join(" - "),stake:0,result:"انتهت المباراة",returned:0});
+  renderHistory();
+ }
+ controls.querySelector("#footballBet").onclick=()=>{
+  if(pick===null&&goalPick===null)return toast("اختار توقعاً أولاً");
+  if(running)return toast("لا يمكن إضافة توقع أثناء المباراة");
+  const stake=Number(controls.querySelector("#footballStake").value);
+  if(!Number.isInteger(stake)||stake<50)return toast("أقل توقع 50 نقطة");
+  if(!spend(stake))return toast("رصيدك لا يكفي");
+  const selectedPick=pick,selectedGoal=goalPick;
+  const totalOdds=selectedPick!==null&&selectedGoal!==null?odds[selectedPick]*goalOdds[selectedGoal]:selectedPick!==null?odds[selectedPick]:goalOdds[selectedGoal];
+  history.unshift({title:"توقع مباراة كرة القدم",choice:"فوز/أهداف",stake,result:"توقع مسجل",returned:0});
+  renderHistory();
+  toast("تم تسجيل التوقع التجريبي. تتم مراجعة النتيجة عند نهاية المباراة.");
+  controls.querySelector("#footballBet").disabled=true;
+  controls.querySelector("#footballBet").textContent="تم تسجيل التوقع";
+  controls.querySelector("#footballBet").dataset.odds=totalOdds;
+  controls.querySelector("#footballBet").dataset.stake=stake;
+  controls.querySelector("#footballBet").dataset.pick=selectedPick;
+  controls.querySelector("#footballBet").dataset.goal=selectedGoal;
+ };
+ controls.querySelector("#footballStart").onclick=()=>{
+  if(running)return;
+  running=true;minute=0;score=[0,0];
+  controls.querySelector("#footballStart").disabled=true;
+  commentary.textContent="بدأت المباراة! الفريقان يتبادلان التمريرات.";
+  matchTimer=setInterval(()=>{
+   minute++;
+   possession=Math.random()<0.5?0:1;
+   ball.x=Math.max(8,Math.min(92,ball.x+(possession===0?1:-1)*(5+Math.random()*13)));
+   ball.y=Math.max(12,Math.min(85,ball.y+(Math.random()-0.5)*22));
+   movePlayers();
+   if(Math.random()<0.14){
+    const scorer=ball.x>80?0:ball.x<20?1:Math.random()<0.5?0:1;
+    goal(scorer);
+   }else if(Math.random()<0.23){
+    commentary.textContent="الفريق "+(possession===0?"الأزرق":"الأحمر")+" يمرر الكرة ويحاول الهجوم!";
+   }else if(Math.random()<0.18){
+    commentary.textContent="تسديدة قوية! الحارس يتصدى للكرة.";
+   }else{
+    commentary.textContent="استحواذ وتمريرات متبادلة في منتصف الملعب.";
+   }
+   updateBoard();
+   if(minute===45){half=[...score];commentary.textContent="نهاية الشوط الأول: "+half[0]+" - "+half[1];}
+   if(minute>=90){
+    finish();controls.querySelector("#footballStart").disabled=false;
+   }
+  },650);
+ };
+ updateBoard();
+}
+
+function penalties(){
+ const root=gamePanel("🥅 ضربات الجزاء","اختر جهة التسديد، ثم حاول تسجيل الهدف. خمس ركلات لكل فريق.");
+ let shots=0,goals=0,opponent=0,keeper=0;
+ const score=document.createElement("div");
+ score.className="panel";score.style.textAlign="center";
+ score.style.fontSize="22px";score.style.color="var(--gold)";
+ const field=document.createElement("div");
+ field.style.cssText="height:190px;background:linear-gradient(#17683e,#1b7547);border:3px solid white;border-radius:8px;position:relative;display:grid;place-items:center;font-size:55px";
+ field.innerHTML='<div style="position:absolute;top:5px;width:65%;height:50%;border:3px solid white;border-bottom:0"></div><div>🥅</div><div id="penaltyBall" style="position:absolute;bottom:18px;font-size:24px">⚽</div>';
+ const message=document.createElement("div");message.className="muted";message.textContent="ابدأ أول ركلة.";
+ const buttons=document.createElement("div");buttons.className="games-grid";
+ ["يسار","المنتصف","يمين"].forEach((side,i)=>{
+  const b=document.createElement("button");b.className="game-card";b.textContent=side;
+  b.onclick=()=>{
+   if(shots>=5)return toast("انتهت الركلات الخمس");
+   shots++;
+   const keeperSide=Math.floor(Math.random()*3);
+   const scored=keeperSide!==i&&Math.random()<0.85;
+   if(scored)goals++;
+   const rivalGoal=Math.random()<0.7?1:0;
+   opponent+=rivalGoal;
+   $("penaltyBall").style.left=(i===0?"20%":i===1?"48%":"75%");
+   message.textContent=(scored?"⚽ هدف رائع!":"🧤 الحارس تصدى للكرة!")+" | ركلة الخصم: "+(rivalGoal?"هدف":"ضائعة");
+   score.textContent="أنت "+goals+" - "+opponent+" الخصم | الركلات "+shots+"/5";
+   if(shots===5){
+    message.textContent+=" | "+(goals>opponent?"فزت بركلات الترجيح!":goals===opponent?"تعادل في المحاكاة!":"فاز الخصم بركلات الترجيح!");
+   }
+  };
+  buttons.append(b);
+ });
+ score.textContent="أنت 0 - 0 الخصم | الركلات 0/5";
+ root.append(score,field,message,buttons);
+}
+</script>
+
 <script>
 function initRoyal(){
  renderFixtures();
