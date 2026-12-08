@@ -219,54 +219,200 @@ function wheel(a,id){
   later(()=>{let prizes=id==="prize"?[0,10,20,30,50,100,200]:[0,5,10,20,30,50,100];let p=prizes[rand(prizes.length)];if(p)reward(p);message(p?"🎉 توقفت العجلة على "+p+" نقطة!":"توقفت العجلة على خانة بدون جائزة.");},3100);
  });
 }
+
 function football(a,count){
- const positions=count===3?[[12,22],[12,50],[12,78],[88,22],[88,50],[88,78]]:[[8,15],[8,35],[8,65],[8,85],[28,50],[92,15],[92,35],[92,65],[92,85],[72,50]];
- const players=positions.map((p,i)=>({x:p[0],y:p[1],team:i<count?1:2}));
- const playerHTML=players.map((p,i)=>'<div class="player '+(p.team===1?'team1':'team2')+'" id="p'+i+'" style="left:'+p.x+'%;top:'+p.y+'%">'+(p.team===1?'🏃🏻':'🏃🏽')+'</div>').join('');
- a.innerHTML='<div class="scoreboard"><span id="hs">0</span> - <span id="as">0</span><div class="small" id="clock">الدقيقة 0</div><div class="small" id="halfLabel">الشوط الأول</div></div>'+
- '<div class="football-field"><div class="goal"></div><div class="goal right"></div>'+playerHTML+'<div class="ball" id="ball">⚽</div></div>'+
- '<div class="matchlog" id="matchLog">الملعب جاهز. ابدأ المباراة لمشاهدة اللاعبين وهم يجرون ويمررون ويسددون.</div>'+
- '<div class="prediction-panel"><h3>📊 توقعات مباشرة للمباراة</h3><div class="small" style="text-align:center">نسب محاكاة تقديرية تتغير مع الدقيقة والنتيجة وليست ضماناً</div>'+
- '<div class="prediction-grid" id="winnerOdds"></div><h3>⚽ إجمالي الأهداف</h3><div class="prediction-grid" id="goalOdds"></div>'+
- '<h3>🏁 نتيجة الشوط الأول المتوقعة</h3><div class="prediction-grid" id="halfForecast"></div>'+
- '<h3>🏆 نتيجة المباراة كاملة المتوقعة</h3><div class="prediction-grid" id="fullForecast"></div></div>';
- const cell=(label,value)=>'<div class="prediction-cell">'+label+'<b>'+value+'%</b></div>';
- const scoreCell=(label,score,pct)=>'<div class="prediction-cell">'+label+'<b>'+score+'</b><span class="small">'+pct+'% تقديري</span></div>';
- function poisson(k,lambda){let p=Math.exp(-lambda);for(let i=1;i<=k;i++)p*=lambda/i;return p}
- function updatePredictions(minute,h,v,halfH,halfV){
-  const remaining=(90-minute)/90;
-  const strength=Math.max(-3,Math.min(3,(h-v)*.72));
-  let raw=[Math.exp(strength),1,Math.exp(-strength)],norm=raw.reduce((x,y)=>x+y,0);
-  $("winnerOdds").innerHTML=[["فوز الفريق الأول",raw[0]],["تعادل",raw[1]],["فوز الفريق الثاني",raw[2]]].map(x=>cell(x[0],Math.round(x[1]/norm*100))).join("");
-  const expected=(h+v)+remaining*1.45;
-  const over=line=>{let threshold=Math.floor(line)+1,p=0;for(let k=0;k<threshold;k++)p+=poisson(k,expected);return Math.max(1,Math.min(99,Math.round((1-p)*100)))};
-  $("goalOdds").innerHTML=[0.5,1.5,2.5,3.5,4.5,5.5].map(line=>{let o=over(line);return '<div class="prediction-cell">أكثر من '+line+'<b>'+o+'%</b></div><div class="prediction-cell">أقل من '+line+'<b>'+(100-o)+'%</b></div>'}).join("");
-  const halfRemaining=Math.max(0,45-minute),halfExtra=Math.max(0,Math.round(halfRemaining*.018));
-  $("halfForecast").innerHTML=scoreCell("النتيجة الحالية",halfH+" - "+halfV,Math.max(5,Math.round(70-halfRemaining*.6)))+scoreCell("توقع الشوط",(halfH+Math.ceil(halfExtra/2))+" - "+(halfV+Math.floor(halfExtra/2)),Math.max(5,Math.round(30+halfRemaining*.5)));
-  const remGoals=Math.max(0,Math.round(remaining*1.45));
-  $("fullForecast").innerHTML=scoreCell("النتيجة الحالية",h+" - "+v,Math.max(5,Math.round(60-minute*.35)))+scoreCell("النتيجة المتوقعة",(h+Math.ceil(remGoals/2))+" - "+(v+Math.floor(remGoals/2)),Math.max(5,Math.round(35+minute*.35)));
+ const q=id=>a.querySelector("#"+id);
+ const n=count===3?3:5;
+ const left=n===3?[[18,50],[32,28],[32,72]]:[[14,50],[27,22],[27,78],[43,35],[43,65]];
+ const right=left.map(p=>[100-p[0],p[1]]);
+ const players=[
+  ...left.map((p,i)=>({x:p[0],y:p[1],team:1,home:p})),
+  ...right.map((p,i)=>({x:p[0],y:p[1],team:2,home:p}))
+ ];
+ const playerHTML=players.map((p,i)=>
+  '<div class="player '+(p.team===1?'team1':'team2')+'" id="royalP'+i+'" style="left:'+p.x+'%;top:'+p.y+'%;width:34px;height:38px;border-radius:12px;background:'+(p.team===1?'#145bdb':'#c62828')+';border:2px solid white;display:grid;place-items:center;color:white;font-size:23px;box-shadow:0 2px 5px #111">🏃</div>'
+ ).join("");
+ const scoreOptions=[];
+ for(let x=0;x<=5;x++)for(let y=0;y<=5;y++)scoreOptions.push('<option value="'+x+'-'+y+'">'+x+' - '+y+'</option>');
+ a.innerHTML=
+ '<div class="scoreboard" style="font-size:25px"><span id="royalHS">0</span> <span style="color:#1685ff">الفريق 1</span> - <span style="color:#ff4545">الفريق 2</span> <span id="royalAS">0</span><div class="small" id="royalClock">الدقيقة 0</div><div class="small" id="royalHalf">الشوط الأول</div></div>'+
+ '<div class="football-field" id="royalField" style="height:330px;max-width:680px;background:repeating-linear-gradient(90deg,#176b36 0 12.5%,#218448 12.5% 25%);border:5px solid #fff;position:relative;overflow:hidden">'+
+ '<div style="position:absolute;inset:0;border:2px solid #ffffff88;pointer-events:none"></div>'+
+ '<div style="position:absolute;left:50%;top:0;bottom:0;border-left:2px solid white"></div>'+
+ '<div style="position:absolute;width:90px;height:90px;border:2px solid white;border-radius:50%;left:50%;top:50%;transform:translate(-50%,-50%)"></div>'+
+ '<div style="position:absolute;left:0;top:27%;height:46%;width:12%;border:2px solid white;border-left:0"></div>'+
+ '<div style="position:absolute;right:0;top:27%;height:46%;width:12%;border:2px solid white;border-right:0"></div>'+
+ '<div style="position:absolute;left:0;top:39%;height:22%;width:5%;border:3px solid white;border-left:0;background:repeating-linear-gradient(0deg,#ffffff55 0 3px,transparent 3px 8px),repeating-linear-gradient(90deg,#ffffff55 0 3px,transparent 3px 8px)"></div>'+
+ '<div style="position:absolute;right:0;top:39%;height:22%;width:5%;border:3px solid white;border-right:0;background:repeating-linear-gradient(0deg,#ffffff55 0 3px,transparent 3px 8px),repeating-linear-gradient(90deg,#ffffff55 0 3px,transparent 3px 8px)"></div>'+
+ '<div id="royalKeeper1" style="position:absolute;left:2%;top:46%;font-size:27px;z-index:3">🧤</div>'+
+ '<div id="royalKeeper2" style="position:absolute;right:2%;top:46%;font-size:27px;z-index:3">🧤</div>'+
+ playerHTML+'<div id="royalBall" class="ball" style="position:absolute;left:48%;top:48%;font-size:27px;z-index:5">⚽</div></div>'+
+ '<div class="matchlog" id="royalLog">الملعب جاهز. اختار توقعك ثم ابدأ المباراة.</div>'+
+ '<div class="prediction-panel" style="padding:12px">'+
+ '<h3>📊 توقعات المباراة المباشرة</h3><div class="small" style="text-align:center">نسب تقديرية تتغير مع سير المباراة، وليست نتائج مضمونة</div>'+
+ '<div class="prediction-grid" id="royalWinnerOdds"></div>'+
+ '<h3>⚽ إجمالي الأهداف</h3><div class="prediction-grid" id="royalGoalOdds"></div>'+
+ '<h3>🏁 توقعات الشوط الأول</h3><div class="prediction-grid" id="royalHalfOdds"></div>'+
+ '<h3>🏆 توقعات المباراة كاملة</h3><div class="prediction-grid" id="royalFullOdds"></div></div>'+
+ '<div class="prediction-panel" style="padding:14px;margin-top:12px">'+
+ '<h3>🎯 اختار توقعك</h3>'+
+ '<label>نوع التوقع</label><select id="royalMarket" style="width:100%;padding:12px;margin:6px 0;color:#111;border-radius:8px">'+
+ '<option value="winner">الفائز بالمباراة أو التعادل</option>'+
+ '<option value="goals">إجمالي الأهداف أكثر أو أقل</option>'+
+ '<option value="half">نتيجة الشوط الأول بالضبط</option>'+
+ '<option value="full">نتيجة المباراة بالضبط</option></select>'+
+ '<label>اختيارك</label><select id="royalPick" style="width:100%;padding:12px;margin:6px 0;color:#111;border-radius:8px"></select>'+
+ '<label>عدد النقاط الافتراضية</label><div style="display:flex;gap:7px;flex-wrap:wrap;margin:8px 0">'+
+ '<button type="button" class="royalAmount" data-amount="50">50</button>'+
+ '<button type="button" class="royalAmount" data-amount="100">100</button>'+
+ '<button type="button" class="royalAmount" data-amount="500">500</button>'+
+ '<button type="button" class="royalAmount" data-amount="1000">1000</button></div>'+
+ '<input id="royalCustom" type="number" min="50" step="1" placeholder="أو اكتب عدد النقاط بنفسك (الحد الأدنى 50)" style="width:100%;padding:12px;color:#111;border-radius:8px;box-sizing:border-box">'+
+ '<div id="royalTicketMsg" class="small" style="margin:10px 0">اختار توقعك وعدد النقاط ثم اضغط تأكيد التوقع.</div>'+
+ '<button id="royalConfirm" style="width:100%;padding:13px;background:#c99a32;color:#111;font-weight:bold;border:0;border-radius:9px">تأكيد التوقع</button>'+
+ '<button id="royalStart" style="width:100%;padding:13px;margin-top:9px;background:#16834c;color:white;font-weight:bold;border:0;border-radius:9px">▶ ابدأ المباراة</button>'+
+ '</div>';
+ const market=q("royalMarket"),pick=q("royalPick"),custom=q("royalCustom");
+ let ticket=null,selectedAmount=50;
+ function fillPicks(){
+  const m=market.value;
+  if(m==="winner")pick.innerHTML='<option value="1">فوز الفريق الأول</option><option value="X">تعادل</option><option value="2">فوز الفريق الثاني</option>';
+  if(m==="goals")pick.innerHTML=[0.5,1.5,2.5,3.5,4.5,5.5].map(x=>'<option value="over:'+x+'">أكثر من '+x+' هدف</option><option value="under:'+x+'">أقل من '+x+' هدف</option>').join("");
+  if(m==="half"||m==="full")pick.innerHTML=scoreOptions.join("");
+ }
+ market.addEventListener("change",fillPicks);
+ fillPicks();
+ a.querySelectorAll(".royalAmount").forEach(b=>b.addEventListener("click",()=>{
+  selectedAmount=Number(b.dataset.amount);custom.value=selectedAmount;
+ }));
+ custom.addEventListener("input",()=>{selectedAmount=Number(custom.value)});
+ q("royalConfirm").addEventListener("click",()=>{
+  if(ticket){q("royalTicketMsg").textContent="تم تأكيد توقعك بالفعل لهذه المباراة.";return}
+  const amount=Number(custom.value||selectedAmount);
+  if(!Number.isFinite(amount)||amount<50||!Number.isInteger(amount)){
+   q("royalTicketMsg").textContent="الحد الأدنى 50 نقطة، واكتب عددًا صحيحًا.";return;
+  }
+  if(!spend(amount)){q("royalTicketMsg").textContent="رصيدك الافتراضي لا يكفي.";return}
+  ticket={market:market.value,pick:pick.value,amount};
+  q("royalTicketMsg").textContent="تم تأكيد توقعك بـ "+amount+" نقطة افتراضية. انتظر نتيجة المباراة.";
+  q("royalConfirm").disabled=true;
+  q("royalConfirm").textContent="تم تأكيد التوقع ✓";
+ });
+ function cell(label,value){
+  return '<div class="prediction-cell">'+label+'<b>'+value+'%</b></div>';
+ }
+ function scoreCell(label,score,pct){
+  return '<div class="prediction-cell">'+label+'<b>'+score+'</b><span class="small">'+pct+'% تقديري</span></div>';
+ }
+ function poisson(k,l){
+  let p=Math.exp(-l);for(let i=1;i<=k;i++)p*=l/i;return p;
+ }
+ function updatePredictions(minute,h,v,hh,hv){
+  const diff=h-v;
+  const strength=Math.max(-3,Math.min(3,diff*.65));
+  const raw=[Math.exp(strength),1,Math.exp(-strength)];
+  const sum=raw.reduce((x,y)=>x+y,0);
+  q("royalWinnerOdds").innerHTML=[
+   ["فوز الفريق الأول",raw[0]],["تعادل",raw[1]],["فوز الفريق الثاني",raw[2]]
+  ].map(x=>cell(x[0],Math.round(x[1]/sum*100))).join("");
+  const remaining=Math.max(0,(90-minute)/90);
+  const expected=Math.max(.15,(h+v)+remaining*1.5);
+  q("royalGoalOdds").innerHTML=[.5,1.5,2.5,3.5,4.5,5.5].map(line=>{
+   let p=0;for(let k=0;k<=Math.floor(line);k++)p+=poisson(k,expected);
+   const over=Math.max(1,Math.min(99,Math.round((1-p)*100)));
+   return cell("أكثر من "+line,over)+cell("أقل من "+line,100-over);
+  }).join("");
+  const halfLeft=Math.max(0,45-minute);
+  q("royalHalfOdds").innerHTML=
+   scoreCell("النتيجة الحالية",hh+" - "+hv,Math.max(5,80-halfLeft))+
+   scoreCell("توقع الشوط",hh+" - "+hv,Math.max(5,20+halfLeft));
+  q("royalFullOdds").innerHTML=
+   scoreCell("النتيجة الحالية",h+" - "+v,Math.max(5,75-minute*.7))+
+   scoreCell("توقع النهاية",(h+Math.round(remaining))+" - "+v,Math.max(5,25+minute*.7));
  }
  updatePredictions(0,0,0,0,0);
- btn(a,"▶ ابدأ المباراة - 10 نقاط",()=>{
-  if(matchStarted)return;if(!spend(10))return;matchStarted=true;
-  let minute=0,h=0,v=0,halfH=0,halfV=0;
-  $("matchLog").textContent="صافرة البداية! اللاعبون يتحركون والكرة بدأت تنتقل بينهم.";
+ q("royalStart").addEventListener("click",()=>{
+  if(matchStarted)return;
+  matchStarted=true;
+  let minute=0,h=0,v=0,halfH=0,halfV=0,attack=1,poss=0;
+  q("royalLog").textContent="صافرة البداية! الفريقان يتحركان والكرة في اللعب.";
+  q("royalStart").disabled=true;
   every(()=>{
-   minute++;$("clock").textContent="الدقيقة "+minute;
-   $("halfLabel").textContent=minute<=45?"الشوط الأول":"الشوط الثاني";
-   $("ball").style.left=(15+rand(70))+"%";$("ball").style.top=(12+rand(72))+"%";
-   players.forEach((p,i)=>{p.x=Math.max(4,Math.min(94,p.x+rand(25)-12));p.y=Math.max(5,Math.min(84,p.y+rand(23)-11));$("p"+i).style.left=p.x+"%";$("p"+i).style.top=p.y+"%"});
-   let event=["تمريرات متبادلة في وسط الملعب","لاعب ينطلق بالكرة نحو المرمى","تمريرة بينية رائعة!","المدافع يقطع الكرة ويبدأ هجمة مرتدة","تسديدة قوية والحارس يتصدى لها!","الكرة تنتقل بين اللاعبين في هجمة منظمة"][rand(6)];
-   if(Math.random()<.045){if(Math.random()<.5){h++;event="⚽ جوووول للفريق الأول!";$("ball").style.left="2%"}else{v++;event="⚽ جوووول للفريق الثاني!";$("ball").style.left="94%"}$("hs").textContent=h;$("as").textContent=v}
-   if(minute===45){halfH=h;halfV=v;event="⏸️ نهاية الشوط الأول: "+halfH+" - "+halfV}
-   if(minute===46)event="▶️ بداية الشوط الثاني!";
-   $("matchLog").textContent=event;
+   minute++;
+   q("royalClock").textContent="الدقيقة "+minute;
+   q("royalHalf").textContent=minute<=45?"الشوط الأول":"الشوط الثاني";
+   if(minute%7===0)attack=attack===1?2:1;
+   const start=attack===1?0:n;
+   const end=start+n;
+   poss=start+rand(n);
+   const holder=players[poss];
+   const direction=attack===1?1:-1;
+   const targetX=attack===1?88:12;
+   holder.x=Math.max(5,Math.min(95,holder.x+direction*(8+rand(12))));
+   holder.y=Math.max(9,Math.min(87,holder.y+rand(25)-12));
+   players.forEach((p,i)=>{
+    if(i!==poss){
+     const teammate=p.team===attack;
+     const dx=teammate?direction*(3+rand(8)):-direction*(2+rand(7));
+     p.x=Math.max(5,Math.min(95,p.x+dx));
+     p.y=Math.max(8,Math.min(90,p.y+(holder.y-p.y)*.18+(rand(13)-6)));
+    }
+    const el=q("royalP"+i);
+    el.style.left=p.x+"%";el.style.top=p.y+"%";
+    el.style.transform="translate(-50%,-50%)";
+   });
+   const bx=holder.x+direction*3;
+   q("royalBall").style.left=Math.max(3,Math.min(95,bx))+"%";
+   q("royalBall").style.top=holder.y+"%";
+   let event=["تمريرات قصيرة بين لاعبي الفريق","انطلاقة سريعة على الجناح","تمريرة بينية في عمق الملعب","المدافع يضغط ويقطع الكرة","تبادل تمريرات في وسط الملعب","اللاعب يجهز للتسديد"];
+   if(minute%4===0){
+    const receiver=start+rand(n);
+    const rp=players[receiver];
+    q("royalBall").style.left=rp.x+"%";
+    q("royalBall").style.top=rp.y+"%";
+    event[0]="تمريرة ناجحة بين لاعبي الفريق!";
+   }
+   let text=event[rand(event.length)];
+   if((attack===1&&holder.x>77)||(attack===2&&holder.x<23)){
+    if(Math.random()<.12){
+     if(attack===1){h++;q("royalBall").style.left="96%";text="⚽ جوووول للفريق الأول!";}
+     else{v++;q("royalBall").style.left="1%";text="⚽ جوووول للفريق الثاني!";}
+     q("royalHS").textContent=h;q("royalAS").textContent=v;
+    }else if(Math.random()<.35){text="تسديدة قوية! الحارس يتصدى للكرة 🧤";}
+    else{text="هجمة خطيرة والكرة بجوار القائم!";}
+   }
+   if(minute===45){halfH=h;halfV=v;text="⏸️ نهاية الشوط الأول: "+halfH+" - "+halfV;}
+   if(minute===46)text="▶️ بداية الشوط الثاني!";
+   q("royalLog").textContent=text;
    updatePredictions(minute,h,v,halfH,halfV);
-   if(minute>=90){stop();$("matchLog").textContent="صافرة النهاية! "+h+" - "+v+(h>v?" | فاز الفريق الأول 🏆":v>h?" | فاز الفريق الثاني 🏆":" | تعادل الفريقان");$("halfForecast").innerHTML=scoreCell("نتيجة الشوط الأول",halfH+" - "+halfV,100);$("fullForecast").innerHTML=scoreCell("النتيجة النهائية",h+" - "+v,100);message("نتيجة الشوط الأول: "+halfH+" - "+halfV+" | النتيجة النهائية: "+h+" - "+v);if(h>v)reward(20)}
+   if(minute>=90){
+    stop();
+    matchStarted=false;
+    const result=h>v?"1":v>h?"2":"X";
+    let ticketWon=false;
+    if(ticket){
+     if(ticket.market==="winner")ticketWon=ticket.pick===result;
+     if(ticket.market==="goals"){
+      const parts=ticket.pick.split(":");
+      const line=Number(parts[1]);
+      ticketWon=parts[0]==="over"?(h+v)>line:(h+v)<line;
+     }
+     if(ticket.market==="half")ticketWon=ticket.pick===halfH+"-"+halfV;
+     if(ticket.market==="full")ticketWon=ticket.pick===h+"-"+v;
+     if(ticketWon)reward(ticket.amount*2);
+    }
+    q("royalLog").textContent="صافرة النهاية! "+h+" - "+v+
+     (h>v?" | فاز الفريق الأول 🏆":v>h?" | فاز الفريق الثاني 🏆":" | تعادل الفريقان")+
+     (ticket?(ticketWon?" | توقعك صحيح! ربحت نقاطًا افتراضية.":" | توقعك لم يصب هذه المرة."):"");
+    q("royalHalfOdds").innerHTML=scoreCell("نتيجة الشوط الأول",halfH+" - "+halfV,100);
+    q("royalFullOdds").innerHTML=scoreCell("النتيجة النهائية",h+" - "+v,100);
+    if(ticket)message(ticketWon?"توقع صحيح! تمت إضافة "+(ticket.amount*2)+" نقطة افتراضية.":"انتهت المباراة. توقعك لم يكن صحيحًا.");
+    else message("انتهت المباراة: "+h+" - "+v);
+    q("royalStart").disabled=false;
+   }
   },650);
  });
 }
-
 function penalties(a){
  a.innerHTML='<div class="scoreboard" id="penScore">0 - 0</div><div class="goalbox"><div class="net"></div><div class="keeper" id="keeper">🧤</div><div class="shooter">🧍</div><div class="soccerball" id="sball">⚽</div></div><div class="matchlog" id="penLog">خمس ركلات لكل فريق. شاهد التسديد والتصدي.</div>';
  btn(a,"ابدأ ضربات الجزاء",()=>{
