@@ -3,138 +3,292 @@
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#101a32">
-<title>ROYAL LIVE SCORES</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#090909">
+<title>ROYAL CASINO | كازينو رويال</title>
 <style>
-:root{--bg:#0b1222;--panel:#151f35;--gold:#d9b45b;--muted:#aab4c8;--line:#293650}
+:root{--gold:#e5bd65;--gold2:#a77b2e;--bg:#090909;--panel:#171717;--panel2:#202020;--muted:#aaa;--line:#34302a}
 *{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:#fff;font-family:Arial,Tahoma,sans-serif}
-header{background:linear-gradient(130deg,#101a32,#202d49);padding:22px 16px;border-bottom:1px solid var(--gold)}
-.brand{color:var(--gold);font-size:24px;font-weight:900;letter-spacing:1px}
-.sub{color:#dce2ee;margin-top:7px;font-size:13px}
-.wrap{max-width:900px;margin:auto;padding:15px}
-nav{display:flex;gap:8px;overflow:auto;margin:12px 0 16px}
-button,select,input{font:inherit}
-nav button,.action{border:1px solid var(--line);background:var(--panel);color:white;padding:11px 16px;border-radius:10px;white-space:nowrap}
-nav button.active,.action.primary{background:var(--gold);color:#111827;border-color:var(--gold);font-weight:bold}
-.tools{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px}
-.tools input,.tools select{background:var(--panel);color:white;border:1px solid var(--line);padding:11px;border-radius:9px;min-width:130px}
-.status{color:var(--muted);font-size:13px;margin:12px 2px}
-.match{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:14px;margin:10px 0}
-.league{color:var(--gold);font-size:13px;margin-bottom:12px}
-.teams{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:8px;text-align:center}
-.team{font-weight:bold;line-height:1.5}
-.team img{width:34px;height:34px;object-fit:contain;display:block;margin:0 auto 6px}
-.score{font-size:22px;font-weight:bold;color:var(--gold);direction:ltr}
-.time{font-size:12px;color:var(--muted);margin-top:5px}
-.meta{display:flex;justify-content:space-between;gap:8px;color:var(--muted);font-size:12px;margin-top:13px;flex-wrap:wrap}
-.details{display:none;border-top:1px solid var(--line);margin-top:13px;padding-top:12px;font-size:13px;color:#dce2ee;line-height:1.9}
-.details.open{display:block}
-.details button{margin-top:7px}
-.empty,.error{background:var(--panel);border-radius:12px;padding:22px;text-align:center;color:var(--muted);margin-top:14px}
-footer{text-align:center;color:#77839b;padding:25px;font-size:12px}
+body{margin:0;background:var(--bg);color:#fff;font-family:Tahoma,Arial,sans-serif}
+button,input{font:inherit}
+button{cursor:pointer}
+header{position:sticky;top:0;z-index:10;background:#101010;border-bottom:1px solid var(--gold2);padding:12px 16px}
+.top{max-width:1100px;margin:auto;display:flex;align-items:center;justify-content:space-between;gap:10px}
+.logo{font-size:21px;font-weight:900;color:var(--gold);letter-spacing:1px}
+.logo small{display:block;font-size:11px;color:#ddd;letter-spacing:2px;margin-top:3px}
+.balance{background:#211b10;border:1px solid var(--gold2);padding:9px 12px;border-radius:10px;color:var(--gold);font-size:13px}
+.wrap{max-width:1100px;margin:auto;padding:16px}
+.hero{background:radial-gradient(circle at 50% 0,#59421c 0,#211a10 38%,#141414 75%);border:1px solid #70572c;border-radius:18px;padding:27px 18px;text-align:center;position:relative;overflow:hidden}
+.crown{font-size:42px}
+.hero h1{font-size:29px;color:var(--gold);margin:8px 0}
+.hero p{color:#ddd;font-size:14px;line-height:1.8;margin:8px auto;max-width:550px}
+.btn{border:1px solid var(--gold2);background:linear-gradient(135deg,#f0d28a,#b88937);color:#17110a;padding:11px 17px;border-radius:9px;font-weight:bold}
+.btn.dark{background:#242424;color:var(--gold);border-color:#594a2d}
+.btn:disabled{opacity:.4;cursor:not-allowed}
+.notice{margin:13px 0;background:#211b10;border:1px solid #5c4825;color:#e9d7ad;padding:10px 12px;border-radius:9px;font-size:12px;line-height:1.7}
+.nav{display:flex;gap:8px;overflow:auto;padding:14px 0}
+.nav button{white-space:nowrap;background:#1b1b1b;color:#ddd;border:1px solid #38332a;border-radius:9px;padding:10px 14px}
+.nav button.active{background:#d9b45f;color:#17110a;border-color:#d9b45f;font-weight:bold}
+.section{display:none}
+.section.active{display:block}
+.heading{display:flex;align-items:center;justify-content:space-between;margin:14px 0}
+.heading h2{font-size:19px;color:var(--gold);margin:0}
+.heading span{font-size:12px;color:var(--muted)}
+.cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.card{background:linear-gradient(145deg,#202020,#131313);border:1px solid #393329;border-radius:14px;padding:15px;text-align:center}
+.game-icon{height:90px;display:grid;place-items:center;font-size:52px;background:radial-gradient(circle,#46361a,#171717 70%);border-radius:10px;margin-bottom:12px}
+.card h3{font-size:15px;margin:7px 0;color:#f4e5c5}
+.card p{font-size:12px;color:var(--muted);line-height:1.6;min-height:36px}
+.card .btn{width:100%;margin-top:6px}
+.gamebox{background:#171717;border:1px solid #5c4825;border-radius:16px;padding:18px;text-align:center;margin-top:14px}
+.gamebox h3{color:var(--gold);margin-top:0}
+.reels{display:flex;justify-content:center;gap:10px;margin:18px auto}
+.reel{width:76px;height:78px;background:#080808;border:2px solid var(--gold2);border-radius:12px;display:grid;place-items:center;font-size:42px}
+.game-result{min-height:26px;color:var(--gold);font-weight:bold;margin:12px}
+.roulette{width:180px;height:180px;margin:15px auto;border-radius:50%;border:8px solid #d5ad57;background:conic-gradient(#bd2929 0 10%,#111 10% 20%,#bd2929 20% 30%,#111 30% 40%,#bd2929 40% 50%,#111 50% 60%,#bd2929 60% 70%,#111 70% 80%,#bd2929 80% 90%,#147342 90%);display:grid;place-items:center;font-size:32px;box-shadow:0 0 20px #000}
+.controls{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin:12px}
+select,input{background:#101010;color:#fff;border:1px solid #51432a;padding:10px;border-radius:8px}
+.panel{background:#171717;border:1px solid var(--line);border-radius:13px;padding:16px;margin:12px 0}
+.panel h3{color:var(--gold);margin-top:0}
+.statgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:9px}
+.stat{background:#222;padding:13px;border-radius:10px;text-align:center}
+.stat b{display:block;color:var(--gold);font-size:20px;margin-bottom:5px}
+.stat span{font-size:11px;color:var(--muted)}
+.history{font-size:13px;color:#ddd;line-height:2}
+.history div{border-bottom:1px solid #333;padding:7px 0}
+footer{text-align:center;color:#777;font-size:11px;padding:25px 10px}
+.modal{display:none;position:fixed;inset:0;background:#000c;z-index:30;align-items:center;justify-content:center;padding:16px}
+.modal.show{display:flex}
+.modalbox{width:min(420px,100%);background:#191919;border:1px solid var(--gold2);border-radius:15px;padding:20px}
+.modalbox h3{color:var(--gold);margin-top:0}
+.modalbox input{width:100%;margin:7px 0}
+.modal-actions{display:flex;gap:8px;margin-top:12px}
+.modal-actions button{flex:1}
+.small{font-size:11px;color:var(--muted);line-height:1.7}
+@media(max-width:650px){.cards{grid-template-columns:repeat(2,minmax(0,1fr))}.hero h1{font-size:24px}.statgrid{grid-template-columns:1fr 1fr}.wrap{padding:12px}.reel{width:65px;height:70px}}
 </style>
 </head>
 <body>
 <header>
- <div class="brand">👑 ROYAL LIVE SCORES</div>
- <div class="sub">كل أخبار ونتائج كرة القدم في مكان واحد</div>
+ <div class="top">
+  <div class="logo">👑 ROYAL CASINO<small>كــازينــو رويــال</small></div>
+  <div class="balance">رصيد العرض: <b id="balance">10,000</b> نقطة</div>
+ </div>
 </header>
+
 <main class="wrap">
- <nav>
-  <button class="active" data-mode="live">مباشر</button>
-  <button data-mode="today">مباريات اليوم</button>
-  <button data-mode="tomorrow">غداً</button>
-  <button data-mode="yesterday">أمس</button>
+ <div class="hero">
+  <div class="crown">👑</div>
+  <h1>مرحباً بك في ROYAL CASINO</h1>
+  <p>عالم ترفيهي بتصميم ملكي. استمتع بتجربة الألعاب واكتشف أجواء رويال.</p>
+  <button class="btn" onclick="showSection('games')">اكتشف الألعاب</button>
+ </div>
+
+ <div class="notice">نسخة عرض تجريبية فقط — جميع الأرصدة والنقاط افتراضية ولا تمثل أموالاً حقيقية، ولا توجد إيداعات أو سحوبات فعلية.</div>
+
+ <nav class="nav">
+  <button class="active" data-section="home" onclick="showSection('home',this)">الرئيسية</button>
+  <button data-section="games" onclick="showSection('games',this)">الألعاب</button>
+  <button data-section="wallet" onclick="showSection('wallet',this)">المحفظة</button>
+  <button data-section="account" onclick="showSection('account',this)">حسابي</button>
+  <button data-section="admin" onclick="showSection('admin',this)">الإدارة</button>
  </nav>
- <div class="tools">
-  <input id="search" placeholder="ابحث عن فريق أو بطولة">
-  <input id="date" type="date">
-  <button class="action primary" id="refresh">تحديث</button>
- </div>
- <div class="status" id="status">جاري تحميل المباريات...</div>
- <section id="matches"></section>
+
+ <section class="section active" id="home">
+  <div class="heading"><h2>ألعاب رويال</h2><span>اختر لعبتك</span></div>
+  <div class="cards">
+   <div class="card"><div class="game-icon">🎰</div><h3>سلوت رويال</h3><p>جرّب حظك في آلة الرموز الملونة.</p><button class="btn" onclick="openGame('slots')">العب الآن</button></div>
+   <div class="card"><div class="game-icon">🎡</div><h3>عجلة الحظ</h3><p>شاهد العجلة وهي تدور وتكشف نتيجتها.</p><button class="btn" onclick="openGame('wheel')">العب الآن</button></div>
+   <div class="card"><div class="game-icon">🃏</div><h3>بلاك جاك</h3><p>لعبة ورق تجريبية ضد الموزع.</p><button class="btn" onclick="openGame('blackjack')">العب الآن</button></div>
+  </div>
+  <div class="panel">
+   <h3>تجربة رويال</h3>
+   <p class="small">هذه النسخة تعرض شكل المنصة وآلية التنقل والألعاب التفاعلية. البيانات تحفظ محلياً على هذا الجهاز لأغراض العرض فقط.</p>
+  </div>
+ </section>
+
+ <section class="section" id="games">
+  <div class="heading"><h2>مكتبة الألعاب</h2><span>3 ألعاب تجريبية</span></div>
+  <div class="cards">
+   <div class="card"><div class="game-icon">🎰</div><h3>سلوت رويال</h3><p>ثلاث بكرات ورموز ملكية.</p><button class="btn" onclick="openGame('slots')">فتح اللعبة</button></div>
+   <div class="card"><div class="game-icon">🎡</div><h3>عجلة الحظ</h3><p>عجلة بأرقام وألوان متنوعة.</p><button class="btn" onclick="openGame('wheel')">فتح اللعبة</button></div>
+   <div class="card"><div class="game-icon">🃏</div><h3>بلاك جاك</h3><p>اسحب ورقة أو قف عند مجموعك.</p><button class="btn" onclick="openGame('blackjack')">فتح اللعبة</button></div>
+  </div>
+  <div id="gameArea"></div>
+ </section>
+
+ <section class="section" id="wallet">
+  <div class="heading"><h2>محفظة العرض</h2><span>نقاط افتراضية فقط</span></div>
+  <div class="panel">
+   <h3>رصيدك التجريبي</h3>
+   <div style="font-size:32px;color:var(--gold);font-weight:bold"><span id="walletBalance">10,000</span> نقطة</div>
+   <p class="small">الرصيد مخصص لتجربة الألعاب داخل النسخة التجريبية فقط.</p>
+   <button class="btn" onclick="resetBalance()">إعادة ضبط رصيد العرض</button>
+  </div>
+  <div class="panel"><h3>سجل النشاط</h3><div id="history" class="history">لا توجد عمليات حتى الآن.</div></div>
+ </section>
+
+ <section class="section" id="account">
+  <div class="heading"><h2>حسابي</h2><span>ملف تجريبي محلي</span></div>
+  <div class="panel">
+   <h3>👤 اللاعب التجريبي</h3>
+   <p>اسم المستخدم: <b id="playerName">زائر رويال</b></p>
+   <p class="small">لا يوجد حساب خادم أو تسجيل دخول حقيقي في نسخة العرض.</p>
+   <button class="btn" onclick="openProfile()">تعديل الاسم</button>
+  </div>
+ </section>
+
+ <section class="section" id="admin">
+  <div class="heading"><h2>لوحة الإدارة</h2><span>عرض توضيحي</span></div>
+  <div class="notice">لوحة شكلية لمعاينة تجربة الإدارة. لا تتحكم في مستخدمين أو أموال أو خادم حقيقي.</div>
+  <div class="statgrid">
+   <div class="stat"><b>1</b><span>جلسة العرض الحالية</span></div>
+   <div class="stat"><b id="adminBalance">10,000</b><span>نقاط العرض</span></div>
+   <div class="stat"><b>3</b><span>ألعاب في النموذج</span></div>
+  </div>
+  <div class="panel">
+   <h3>إعدادات العرض</h3>
+   <button class="btn" onclick="resetBalance()">إعادة تعيين بيانات العرض</button>
+   <p class="small">النسخة لا تحتوي على نظام إدارة إنتاجي أو صلاحيات مشرف حقيقية.</p>
+  </div>
+ </section>
 </main>
-<footer>ROYAL LIVE SCORES · البيانات حسب التغطية المتاحة من مزود الخدمة</footer>
-<script>
-const API="";
-let mode="live", allMatches=[];
-const $=id=>document.getElementById(id);
-const localDate=(offset=0)=>{
- const d=new Date();d.setDate(d.getDate()+offset);
- return [d.getFullYear(),String(d.getMonth()+1).padStart(2,"0"),String(d.getDate()).padStart(2,"0")].join("-");
-};
-$("date").value=localDate();
-function cached(key){try{const x=JSON.parse(localStorage.getItem(key)||"null");if(x&&Date.now()-x.time<300000)return x.data}catch(e){}return null}
-function saveCache(key,data){try{localStorage.setItem(key,JSON.stringify({time:Date.now(),data}))}catch(e){}}
-async function request(path){
- const key="royal:"+path,old=cached(key);if(old)return old;
- const r=await fetch(API+"/api/"+path);
- const data=await r.json();
- if(!r.ok||data.error)throw Error(data.error||"تعذر جلب البيانات");
- saveCache(key,data);return data;
-}
-function esc(s){return String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
-function matchTime(f){
- if(f.fixture.status.short==="NS")return new Date(f.fixture.date).toLocaleTimeString("ar-EG",{hour:"2-digit",minute:"2-digit"});
- return f.fixture.status.elapsed!=null?f.fixture.status.elapsed+"'":(f.fixture.status.long||"");
-}
-function render(){
- const q=$("search").value.trim().toLowerCase();
- const list=allMatches.filter(m=>(m.teams.home.name+" "+m.teams.away.name+" "+(m.league.name||"")).toLowerCase().includes(q));
- if(!list.length){$("matches").innerHTML='<div class="empty">لا توجد مباريات مطابقة في البيانات المتاحة.</div>';return}
- $("matches").innerHTML=list.map((m,i)=>{
- const f=m.fixture.status.short,done=["FT","AET","PEN"].includes(f),live=["1H","2H","HT","ET","P","LIVE","BT"].includes(f);
- const score=done||live?`${m.goals.home??0} - ${m.goals.away??0}`:"VS";
- const state=live?"مباشرة":done?"انتهت":m.fixture.status.long==="Postponed"?"مؤجلة":matchTime(m);
- return `<article class="match">
- <div class="league">${esc(m.league.country)} · ${esc(m.league.name)} ${m.league.round?"· "+esc(m.league.round):""}</div>
- <div class="teams">
-  <div class="team">${m.teams.home.logo?`<img src="${esc(m.teams.home.logo)}" alt="">`:""}${esc(m.teams.home.name)}</div>
-  <div><div class="score">${score}</div><div class="time">${esc(state)}</div></div>
-  <div class="team">${m.teams.away.logo?`<img src="${esc(m.teams.away.logo)}" alt="">`:""}${esc(m.teams.away.name)}</div>
+
+<footer>ROYAL CASINO · DEMO EXPERIENCE · كازينو رويال</footer>
+
+<div class="modal" id="modal">
+ <div class="modalbox">
+  <h3 id="modalTitle">تعديل الحساب</h3>
+  <div id="modalContent"></div>
+  <div class="modal-actions">
+   <button class="btn dark" onclick="closeModal()">إغلاق</button>
+   <button class="btn" id="modalSave">حفظ</button>
+  </div>
  </div>
- <div class="meta"><span>${esc(m.fixture.venue?.name||"")}</span><span>${esc(m.league.name)}</span></div>
- <button class="action" onclick="toggleDetails(${i})">تفاصيل المباراة</button>
- <div class="details" id="details-${i}">رقم المباراة: ${m.fixture.id}<br>الحالة: ${esc(m.fixture.status.long)}<br><span id="prediction-${i}"></span>
- <button class="action primary" onclick="getPrediction(${m.fixture.id},${i})">احتمالات المباراة</button>
- </div></article>`;
- }).join("");
+</div>
+
+<script>
+let balance=Number(localStorage.getItem("royal_demo_balance")||10000);
+let player=localStorage.getItem("royal_demo_player")||"زائر رويال";
+let historyItems=JSON.parse(localStorage.getItem("royal_demo_history")||"[]");
+let blackjack={active:false,cards:[],dealer:[],done:false};
+
+function money(n){return Math.max(0,Math.floor(n)).toLocaleString("en-US")}
+function update(){
+ document.getElementById("balance").textContent=money(balance);
+ document.getElementById("walletBalance").textContent=money(balance);
+ document.getElementById("adminBalance").textContent=money(balance);
+ document.getElementById("playerName").textContent=player;
+ localStorage.setItem("royal_demo_balance",balance);
+ localStorage.setItem("royal_demo_player",player);
+ localStorage.setItem("royal_demo_history",JSON.stringify(historyItems));
+ document.getElementById("history").innerHTML=historyItems.length?historyItems.slice().reverse().map(x=>`<div>${x}</div>`).join(""):"لا توجد عمليات حتى الآن.";
 }
-window.toggleDetails=i=>$("details-"+i).classList.toggle("open");
-window.getPrediction=async(id,i)=>{
- const out=$("prediction-"+i);out.textContent="جاري تحميل الاحتمالات...";
- try{
-  const d=await request("predictions?fixture="+id),p=d.response?.[0]?.predictions;
-  if(!p){out.textContent="لا تتوفر توقعات لهذه المباراة.";return}
-  out.innerHTML="احتمالات مزود البيانات: فوز صاحب الأرض "+esc(p.percent?.home||"غير متاح")+" · تعادل "+esc(p.percent?.draw||"غير متاح")+" · فوز الضيف "+esc(p.percent?.away||"غير متاح")+"<br>هذه احتمالات تقديرية وليست نتيجة مؤكدة.";
- }catch(e){out.textContent="التوقعات غير متاحة حالياً: "+e.message}
-};
-async function load(){
- $("status").textContent="جاري تحميل المباريات...";
- $("matches").innerHTML="";
- try{
-  let path;
-  if(mode==="live")path="fixtures?live=all";
-  else{
-   const date=mode==="custom"?$("date").value:localDate(mode==="tomorrow"?1:mode==="yesterday"?-1:0);
-   path="fixtures?date="+encodeURIComponent(date);
-  }
-  const data=await request(path);allMatches=data.response||[];
-  allMatches.sort((a,b)=>new Date(a.fixture.date)-new Date(b.fixture.date));
-  $("status").textContent=`تم تحميل ${allMatches.length} مباراة · قد تتأخر البيانات حسب المصدر`;
-  render();
- }catch(e){$("status").textContent="تعذر تحميل المباريات";$("matches").innerHTML='<div class="error">'+esc(e.message)+'<br>تأكد من إعداد خدمة البيانات ثم حاول مرة أخرى.</div>'}
+function log(msg){historyItems.push(new Date().toLocaleTimeString("ar-EG")+" — "+msg);historyItems=historyItems.slice(-20);update()}
+function showSection(id,btn){
+ document.querySelectorAll(".section").forEach(s=>s.classList.remove("active"));
+ document.getElementById(id).classList.add("active");
+ document.querySelectorAll(".nav button").forEach(b=>b.classList.toggle("active",b.dataset.section===id));
+ if(id==="games"&&!document.getElementById("gameArea").innerHTML)document.getElementById("gameArea").innerHTML='<div class="gamebox"><h3>اختر لعبة للبدء</h3><p class="small">جميع الألعاب للتسلية بالنقاط الافتراضية.</p></div>';
+ window.scrollTo({top:0,behavior:"smooth"});
 }
-document.querySelectorAll("nav button").forEach(b=>b.addEventListener("click",()=>{
- document.querySelectorAll("nav button").forEach(x=>x.classList.remove("active"));
- b.classList.add("active");mode=b.dataset.mode;load();
-}));
-$("refresh").addEventListener("click",()=>{mode="custom";document.querySelectorAll("nav button").forEach(x=>x.classList.remove("active"));load()});
-$("date").addEventListener("change",()=>{mode="custom";load()});
-$("search").addEventListener("input",render);
-load();
+function openGame(game){
+ showSection("games");
+ const area=document.getElementById("gameArea");
+ if(game==="slots"){
+ area.innerHTML=`<div class="gamebox"><h3>🎰 سلوت رويال</h3><p class="small">تكلفة الجولة: 100 نقطة افتراضية. تطابق الرموز يمنح نقاط عرض.</p>
+ <div class="reels"><div class="reel" id="r1">👑</div><div class="reel" id="r2">💎</div><div class="reel" id="r3">7️⃣</div></div>
+ <div class="game-result" id="slotResult">اضغط لبدء الجولة</div><button class="btn" onclick="spinSlots()">دور البكرات</button></div>`;
+ }
+ if(game==="wheel"){
+ area.innerHTML=`<div class="gamebox"><h3>🎡 عجلة رويال</h3><p class="small">لفة ترفيهية بتكلفة 100 نقطة افتراضية.</p><div class="roulette" id="wheel">👑</div><div class="game-result" id="wheelResult">العجلة جاهزة</div><button class="btn" onclick="spinWheel()">لف العجلة</button></div>`;
+ }
+ if(game==="blackjack"){
+ blackjack={active:false,cards:[],dealer:[],done:false};
+ area.innerHTML=`<div class="gamebox"><h3>🃏 بلاك جاك رويال</h3><p class="small">جولة تجريبية بتكلفة 100 نقطة افتراضية. اقترب من 21 دون تجاوزها.</p>
+ <div class="panel"><b>أوراقك:</b> <span id="myCards">—</span><br>المجموع: <b id="myTotal">0</b></div>
+ <div class="panel"><b>أوراق الموزع:</b> <span id="dealerCards">—</span><br>المجموع: <b id="dealerTotal">؟</b></div>
+ <div class="game-result" id="bjResult">ابدأ جولة جديدة</div>
+ <div class="controls"><button class="btn" onclick="startBJ()">جولة جديدة</button><button class="btn dark" id="hitBtn" onclick="hitBJ()" disabled>اسحب ورقة</button><button class="btn dark" id="standBtn" onclick="standBJ()" disabled>قف</button></div></div>`;
+ }
+}
+function spend(cost){
+ if(balance<cost){alert("رصيد النقاط الافتراضي غير كافٍ. أعد ضبط رصيد العرض من المحفظة.");return false}
+ balance-=cost;update();return true;
+}
+function spinSlots(){
+ if(!spend(100))return;
+ const symbols=["👑","💎","7️⃣","🍒","⭐","🔔"];
+ const picks=[0,1,2].map(()=>symbols[Math.floor(Math.random()*symbols.length)]);
+ ["r1","r2","r3"].forEach((id,i)=>document.getElementById(id).textContent=picks[i]);
+ let reward=0;
+ if(picks[0]===picks[1]&&picks[1]===picks[2])reward=1000;
+ else if(picks[0]===picks[1]||picks[1]===picks[2]||picks[0]===picks[2])reward=200;
+ if(reward){balance+=reward;log("نتيجة سلوت: +" + reward + " نقطة عرض");}
+ document.getElementById("slotResult").textContent=reward?"مبروك! ربحت "+reward+" نقطة عرض":"لم تتطابق الرموز — جرّب مرة أخرى";
+ update();
+}
+function spinWheel(){
+ if(!spend(100))return;
+ const prizes=[0,50,100,150,200,300,500];
+ const prize=prizes[Math.floor(Math.random()*prizes.length)];
+ const el=document.getElementById("wheel");
+ el.style.transform="rotate(720deg)";
+ el.style.transition="transform 1.2s ease";
+ setTimeout(()=>{el.style.transform="rotate(0deg)";document.getElementById("wheelResult").textContent=prize?"نتيجة الجولة: "+prize+" نقطة عرض":"لم تحصل على نقاط في هذه الجولة";balance+=prize;if(prize)log("عجلة رويال: +" + prize + " نقطة عرض");update()},1250);
+}
+function card(){return Math.floor(Math.random()*13)+1}
+function val(c){return c===1?11:Math.min(c,10)}
+function total(cards){let n=cards.reduce((s,c)=>s+val(c),0),aces=cards.filter(c=>c===1).length;while(n>21&&aces){n-=10;aces--}return n}
+function showBJ(reveal=false){
+ document.getElementById("myCards").textContent=blackjack.cards.map(c=>c===1?"A":c>10?({11:"J",12:"Q",13:"K"}[c]):c).join(" · ");
+ document.getElementById("myTotal").textContent=total(blackjack.cards);
+ document.getElementById("dealerCards").textContent=(reveal?blackjack.dealer:blackjack.dealer.slice(0,1)).map(c=>c===1?"A":c>10?({11:"J",12:"Q",13:"K"}[c]):c).join(" · ")+(reveal?"":" · ؟");
+ document.getElementById("dealerTotal").textContent=reveal?total(blackjack.dealer):"؟";
+}
+function startBJ(){
+ if(!spend(100))return;
+ blackjack={active:true,cards:[card(),card()],dealer:[card(),card()],done:false};
+ document.getElementById("hitBtn").disabled=false;document.getElementById("standBtn").disabled=false;
+ document.getElementById("bjResult").textContent="دورك — اسحب ورقة أو قف";
+ showBJ();
+ if(total(blackjack.cards)===21)standBJ();
+}
+function hitBJ(){
+ if(!blackjack.active||blackjack.done)return;
+ blackjack.cards.push(card());showBJ();
+ if(total(blackjack.cards)>21)finishBJ("تجاوزت 21 — انتهت الجولة.");
+}
+function standBJ(){
+ if(!blackjack.active||blackjack.done)return;
+ while(total(blackjack.dealer)<17)blackjack.dealer.push(card());
+ showBJ(true);
+ const a=total(blackjack.cards),d=total(blackjack.dealer);
+ if(d>21||a>d){balance+=200;finishBJ("فزت في الجولة! +200 نقطة عرض.");log("بلاك جاك: +200 نقطة عرض")}
+ else if(a===d){balance+=100;finishBJ("تعادل — استرددت 100 نقطة عرض.");log("بلاك جاك: تعادل")}
+ else finishBJ("فاز الموزع هذه الجولة.");
+}
+function finishBJ(msg){
+ blackjack.done=true;blackjack.active=false;
+ document.getElementById("bjResult").textContent=msg;
+ document.getElementById("hitBtn").disabled=true;document.getElementById("standBtn").disabled=true;
+ update();
+}
+function resetBalance(){balance=10000;historyItems=[];update();alert("تمت إعادة ضبط نقاط العرض إلى 10,000.")}
+function openModal(title,content,save){
+ document.getElementById("modalTitle").textContent=title;
+ document.getElementById("modalContent").innerHTML=content;
+ document.getElementById("modalSave").onclick=save;
+ document.getElementById("modal").classList.add("show");
+}
+function closeModal(){document.getElementById("modal").classList.remove("show")}
+function openProfile(){
+ openModal("تعديل الاسم",'<input id="newName" maxlength="24" placeholder="اكتب اسمك" value="'+player.replace(/"/g,"&quot;")+'">',()=>{
+ const v=document.getElementById("newName").value.trim();
+ if(v){player=v;update();closeModal()}
+ });
+}
+update();
 </script>
 </body>
 </html>
